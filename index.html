@@ -8,11 +8,10 @@
 <meta name="theme-color" content="#ff4d85">
 <script>if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 <style>
-:root{--primary:#ff4d85;--primary-glow:rgba(255,77,133,.32);--font-main:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--danger:#ef4444;--success:#10b981}
+:root{--primary:#ff4d85;--primary-glow:rgba(255,77,133,.32);--font-main:'Plus Jakarta Sans',sans-serif;--danger:#ef4444;--success:#10b981}
 body.theme-light{--bg-color:#fff2f6;--bg-gradient:linear-gradient(180deg,#fff0f5,#ffe4ef);--card-bg:rgba(255,255,255,.95);--nav-bg:#fff5f8;--sidebar-bg:#fff;--modal-bg:#fff;--input-bg:#f8f1f4;--toast-bg:#fff;--text-dark:#232b38;--text-gray:#6c7a89;--border-color:rgba(255,77,133,.18);--bubble-their:#f3e8ee}
 body.theme-night{--bg-color:#0b0e17;--bg-gradient:linear-gradient(180deg,#0b0e17,#151a2c);--card-bg:#171c2c;--nav-bg:#111524;--sidebar-bg:#121726;--modal-bg:#171c2c;--input-bg:#0e121e;--toast-bg:#1c2338;--text-dark:#f8fafc;--text-gray:#94a3b8;--border-color:rgba(148,163,184,.2);--bubble-their:#242c42}
 body.theme-galaxy{--bg-color:#130f2b;--bg-gradient:linear-gradient(180deg,#251b54,#130f2b 55%,#1d1542);--card-bg:#201945;--nav-bg:#181236;--sidebar-bg:#1a143a;--modal-bg:#1e1742;--input-bg:#140f2e;--toast-bg:#271e56;--text-dark:#fff;--text-gray:#c4b5fd;--border-color:rgba(196,181,253,.24);--bubble-their:#2f2563}
@@ -20,64 +19,35 @@ body.theme-ocean{--bg-color:#d7f3fa;--bg-gradient:linear-gradient(180deg,#e0f7fa
 body.theme-rose{--bg-color:#fbe5ee;--bg-gradient:linear-gradient(155deg,#f8c6d8,#fce8f0 55%,#f6d3e1);--card-bg:rgba(255,255,255,.94);--nav-bg:#fce6ef;--sidebar-bg:#fff5f8;--modal-bg:#fff7fa;--input-bg:#f9eaf0;--toast-bg:#fff;--text-dark:#6b1239;--text-gray:#a34168;--border-color:rgba(225,29,72,.22);--bubble-their:#f9e2eb}
 body.theme-forest{--bg-color:#e2f5e6;--bg-gradient:linear-gradient(180deg,#c8ebd0,#e6f7ea 60%,#d4f0da);--card-bg:rgba(255,255,255,.95);--nav-bg:#dff3e4;--sidebar-bg:#f3fbf5;--modal-bg:#f6fcf7;--input-bg:#e8f6eb;--toast-bg:#fff;--text-dark:#134624;--text-gray:#3b7a50;--border-color:rgba(22,163,74,.22);--bubble-their:#e0f2e5}
 body.theme-sunset{--bg-color:#ffedd8;--bg-gradient:linear-gradient(160deg,#ffcf96,#ffe6cc 50%,#ffbfa8);--card-bg:rgba(255,255,255,.95);--nav-bg:#ffe7cc;--sidebar-bg:#fff8f0;--modal-bg:#fffaf5;--input-bg:#fcf0e4;--toast-bg:#fff;--text-dark:#7c2d12;--text-gray:#b4532a;--border-color:rgba(234,88,12,.22);--bubble-their:#fde8d7}
-
 *{margin:0;padding:0;box-sizing:border-box;font-family:var(--font-main);-webkit-tap-highlight-color:transparent}
-
-html, body {
-  height: 100%;
-  width: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  background-color: var(--bg-color);
-  background-image: var(--bg-gradient);
-  color: var(--text-dark);
-  transition: background .35s, color .25s;
-}
-
+html, body {height: 100%;width: 100%;overflow-y: auto;overflow-x: hidden;background-color: var(--bg-color);background-image: var(--bg-gradient);color: var(--text-dark);transition: background .35s, color .25s;}
 .click-anim{transition:transform 0.1s cubic-bezier(0.4, 0, 0.2, 1)!important;}
 .click-anim:active{transform:scale(0.95)!important;}
-
 #themeBg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden}
-.ocean-wave{position:absolute;left:-10%;width:220%;bottom:-10px;opacity:.42;animation:waveSlide 10s linear infinite}
-.ocean-wave.w2{bottom:14px;opacity:.25;animation:waveSlideRev 15s linear infinite}
-.ambient-bubble{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(255,255,255,.28);animation:floatUp linear infinite}
-.ambient-star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:twinkle ease-in-out infinite}
-.shooting-star{position:absolute;width:85px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;transform:rotate(-35deg);animation:shootingStar linear infinite}
-.ambient-orb{position:absolute;border-radius:50%;filter:blur(48px);opacity:.38;animation:pulseGlow 7s ease-in-out infinite}
 .ambient-float{position:absolute;bottom:-35px;opacity:.28;animation:floatUpRot linear infinite}
 .ambient-sparkle{position:absolute;border-radius:50%;animation:twinkle ease-in-out infinite}
-.firefly{position:absolute;border-radius:50%;background:#bef264;box-shadow:0 0 10px #84cc16,0 0 18px #bef264;animation:fireflyFloat ease-in-out infinite}
-.sunset-sun{position:absolute;top:72px;right:-30px;width:195px;height:195px;border-radius:50%;background:radial-gradient(circle,rgba(255,235,150,.85) 0%,rgba(255,130,65,.35) 58%,transparent 72%);animation:pulseGlow 5.5s ease-in-out infinite}
-.night-moon{position:absolute;top:74px;right:24px;font-size:62px;color:rgba(241,245,249,.22);filter:drop-shadow(0 0 18px rgba(148,163,184,.35));animation:pulseGlow 6.5s ease-in-out infinite}
-
 #splashScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg-color);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s ease}
 .splash-heart{font-size:64px;color:var(--primary);animation:heartBeat 1.2s infinite alternate;filter:drop-shadow(0 0 15px var(--primary-glow))}
-.splash-text{font-size:24px;font-weight:800;color:var(--text-dark);margin-top:20px;letter-spacing:1px}
-
+.splash-text{font-size:24px;font-weight:800;color:var(--text-dark);margin-top:20px;}
 #toastContainer{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:440px;z-index:20000;display:flex;flex-direction:column;gap:10px;pointer-events:none}
 .theme-toast{pointer-events:auto;background:var(--toast-bg);color:var(--text-dark);border:1.5px solid var(--primary);border-left:5px solid var(--primary);border-radius:18px;padding:12px 15px;box-shadow:0 12px 30px rgba(0,0,0,.22);display:flex;align-items:center;gap:12px;animation:toastIn .28s ease}
 .theme-toast.success{border-color:var(--success);border-left-color:var(--success)}
 .theme-toast.error{border-color:var(--danger);border-left-color:var(--danger)}
 .theme-toast.out{animation:toastOut .24s ease forwards}
 .toast-icon{width:38px;height:38px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.theme-toast.success .toast-icon{background:var(--success)}
-.theme-toast.error .toast-icon{background:var(--danger)}
 .toast-body{flex:1;min-width:0}
 .toast-title{font-size:13px;font-weight:800;margin-bottom:2px}
 .toast-msg{font-size:12.5px;color:var(--text-gray);line-height:1.35;word-break:break-word}
-
 .card-modal{background:var(--modal-bg);color:var(--text-dark);padding:26px 22px;border-radius:26px;text-align:center;width:100%;max-width:400px;border:1px solid var(--border-color);box-shadow:0 20px 45px rgba(0,0,0,.3);animation:scaleUp .25s ease;max-height:92vh;overflow-y:auto}
-.app-icon{width:60px;height:60px;border-radius:20px;background:var(--primary);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 8px 22px var(--primary-glow)}
 .input-group{text-align:left;margin-top:8px}
 .input-group label{display:block;font-size:12.5px;font-weight:700;color:var(--text-dark);margin-bottom:6px}
 .clean-input{width:100%;padding:13px 14px;border-radius:14px;background:var(--input-bg);border:1.5px solid var(--border-color);color:var(--text-dark);font-size:14px;outline:none;transition:.2s;margin-bottom:13px}
-.clean-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
-.btn-primary{width:100%;padding:14px 16px;background:var(--primary);color:#fff;font-weight:700;border:none;border-radius:14px;cursor:pointer;transition:.18s;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px var(--primary-glow)}
+.btn-primary{width:100%;padding:14px 16px;background:var(--primary);color:#fff;font-weight:700;border:none;border-radius:14px;cursor:pointer;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px var(--primary-glow)}
 .btn-danger{width:100%;padding:13px 16px;background:rgba(239,68,68,.14);color:var(--danger);font-weight:700;border:1.5px solid rgba(239,68,68,.45);border-radius:14px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-sub{width:100%;padding:13px 14px;background:var(--input-bg);color:var(--text-dark);font-weight:600;border:1px solid var(--border-color);border-radius:14px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
 .close-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border-color);background:var(--input-bg);color:var(--text-dark);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .swatch-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:8px 0 14px}
-.color-swatch{width:100%;aspect-ratio:1/1;border-radius:50%;border:3px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.15);transition:transform .15s}
+.color-swatch{width:100%;aspect-ratio:1/1;border-radius:50%;border:3px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;}
 .color-swatch.active{border-color:var(--text-dark);transform:scale(1.08)}
 .toggle-switch{position:relative;display:inline-block;width:44px;height:24px}
 .toggle-switch input{opacity:0;width:0;height:0}
@@ -85,135 +55,101 @@ html, body {
 .slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background-color:white;transition:.2s;border-radius:50%}
 input:checked+.slider{background-color:var(--primary)}
 input:checked+.slider:before{transform:translateX(20px)}
-
 .app-shell{max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;z-index:1;background:transparent;min-height:100vh;}
-
 .top-nav{position:sticky;top:0;height:65px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:var(--nav-bg);border-bottom:1px solid var(--border-color);box-shadow:0 4px 18px rgba(0,0,0,.08);z-index:20;}
 .brand-title{font-weight:800;font-size:18px;color:var(--text-dark);display:flex;align-items:center;gap:8px}
 .nav-icon{font-size:19px;color:var(--text-dark);cursor:pointer;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--card-bg);border:1px solid var(--border-color);border-radius:13px;position:relative}
 .noti-badge{position:absolute;top:6px;right:6px;width:11px;height:11px;background:#ff3b30;border-radius:50%;border:2px solid var(--card-bg);display:none}
-
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;height:70px;display:flex;justify-content:space-around;align-items:center;padding:0 6px;background:var(--nav-bg);border-radius:26px 26px 0 0;z-index:200;border-top:1px solid var(--border-color);box-shadow:0 -6px 24px rgba(0,0,0,.12);}
 .nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-gray);font-size:18px;background:none;border:none;cursor:pointer;padding:5px 7px;min-width:46px}
 .nav-btn span{font-size:10px;font-weight:700}
 .nav-btn.active{color:var(--primary);transform:translateY(-2px)}
-
 .view-container{flex-grow:1;position:relative;display:flex;flex-direction:column;background:transparent;padding-bottom:75px;}
-
 .tab-view{display:none;width:100%;height:100%;padding:16px;animation:fadeUp .22s ease;background:transparent;}
 .tab-view.active{display:block;}
-
 #chatTab.active{display:flex!important;flex-direction:column;padding:0!important;height:calc(100vh - 135px);overflow:hidden;}
-
 .sidebar-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.62);z-index:9000;display:none;opacity:0;transition:opacity .25s}
 .sidebar{position:fixed;top:0;left:-310px;bottom:0;width:282px;background:var(--sidebar-bg);z-index:9500;box-shadow:8px 0 32px rgba(0,0,0,.35);border-right:1px solid var(--border-color);transition:left .28s ease;padding:22px 0 30px;overflow-y:auto}
 .sidebar.open{left:0}
 .sidebar-header{padding:4px 22px 16px;font-size:20px;font-weight:800;color:var(--primary);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-color);margin-bottom:6px}
 .menu-item{display:flex;align-items:center;padding:14px 22px;font-size:14.5px;font-weight:600;color:var(--text-dark);border-bottom:1px solid var(--border-color);cursor:pointer}
 .menu-item i{width:32px;font-size:17px;color:var(--primary)}
-
 .section-title{font-size:21px;font-weight:800;color:var(--text-dark);margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .action-card{background:var(--card-bg);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.06);margin-bottom:18px;border:1px solid var(--border-color)}
-
 .avatar-section{display:flex;justify-content:space-around;align-items:center;margin:6px 0 18px;background:var(--card-bg);padding:20px 12px;border-radius:24px;border:1px solid var(--border-color);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 .avatar-group{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;width:100px}
-.avatar-circle{width:80px;height:80px;border-radius:50%;border:3px solid var(--primary);overflow:hidden;background:var(--input-bg);box-shadow:0 6px 16px var(--primary-glow);display:flex;align-items:center;justify-content:center;}
+.avatar-circle{width:80px;height:80px;border-radius:50%;border:3px solid var(--primary);overflow:hidden;background:var(--input-bg);display:flex;align-items:center;justify-content:center;}
 .avatar-circle img{width:100%;height:100%;object-fit:cover;display:block;}
 .avatar-group span{font-size:13.5px;font-weight:700;color:var(--text-dark);text-align:center;word-break:break-word}
-.avatar-role{font-size:10px;font-weight:700;color:var(--text-gray);text-transform:uppercase;letter-spacing:.4px}
+.avatar-role{font-size:10px;font-weight:700;color:var(--text-gray);text-transform:uppercase;}
 .days-count{text-align:center}
 .days-count i{font-size:27px;color:var(--primary);animation:pulse 1.6s infinite;margin-bottom:6px;display:block}
 .days-count h2{font-size:20px;font-weight:800;color:var(--text-dark)}
 .progress-bar-wrapper{position:relative;margin:34px 8px 24px}
-.progress-bubble{position:absolute;top:-33px;background:var(--primary);color:#fff;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;transform:translateX(-50%);transition:left .7s;white-space:nowrap}
+.progress-bubble{position:absolute;top:-33px;background:var(--primary);color:#fff;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;transform:translateX(-50%);transition:left .7s;}
 .progress-track{width:100%;height:10px;background:var(--input-bg);border-radius:10px;overflow:hidden;border:1px solid var(--border-color)}
 .progress-fill{height:100%;background:var(--primary);border-radius:10px;transition:width .7s}
 .status-box{margin-top:14px;padding:16px;background:rgba(16,185,129,.12);border-radius:16px;border:1.5px solid rgba(16,185,129,.5);text-align:center}
 .status-title{font-weight:800;font-size:15px;color:var(--success);display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:6px}
-.status-sub{font-size:12.5px;color:var(--text-gray);margin-bottom:12px;word-break:break-all}
+.status-sub{font-size:12.5px;color:var(--text-gray);margin-bottom:12px;}
 .unsaved-hint{display:none;font-size:12px;font-weight:700;color:var(--primary);margin:-6px 0 12px}
 .partner-readonly-avatar{width:68px;height:68px;border-radius:50%;overflow:hidden;border:2.5px solid var(--success);margin:0 auto 10px;background:var(--input-bg)}
 .partner-readonly-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-
 .chat-container{display:flex;flex-direction:column;width:100%;height:100%;background:transparent;}
 .chat-header{flex-shrink:0;height:65px;display:flex;align-items:center;gap:12px;padding:0 15px;background:var(--nav-bg);border-bottom:1px solid var(--border-color);box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .chat-header-avatar{width:42px;height:42px;border-radius:50%;border:2px solid var(--primary);overflow:hidden;flex-shrink:0;background:var(--input-bg)}
-.chat-header-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-header-avatar img{width:100%;height:100%;object-fit:cover;}
 .chat-header-info{flex:1;min-width:0}
-.chat-header-name{font-size:15px;font-weight:800;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-header-name{font-size:15px;font-weight:800;color:var(--text-dark);}
 .chat-header-status{font-size:11.5px;font-weight:600;color:var(--text-gray);display:flex;align-items:center;gap:5px}
 .status-dot{width:8px;height:8px;border-radius:50%;background:var(--text-gray);display:inline-block}
 .status-dot.online{background:var(--success)}
-
-.chat-messages{flex-grow:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:transparent;scrollbar-width:none;}
+.chat-messages{flex-grow:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;}
 .chat-messages::-webkit-scrollbar {display:none;}
 .msg-row{display:flex;align-items:flex-end;gap:8px;max-width:85%}
 .msg-row.mine{align-self:flex-end;flex-direction:row-reverse}
 .msg-row.their{align-self:flex-start}
-.msg-avatar{width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1.5px solid var(--primary);background:var(--card-bg)}
-.msg-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.msg-avatar{width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1.5px solid var(--primary);}
+.msg-avatar img{width:100%;height:100%;object-fit:cover;}
 .msg-content-wrap{display:flex;flex-direction:column;max-width:100%;position:relative;}
-.msg-sender-name{font-size:11px;font-weight:700;color:var(--text-gray);margin:0 0 3px 6px}
-.msg-bubble{position:relative;padding:11px 15px;border-radius:20px;font-size:14.5px;line-height:1.45;word-wrap:break-word;word-break:break-word;cursor:pointer;}
-.msg-mine{background:var(--primary);color:#fff;border-bottom-right-radius:4px;box-shadow:0 4px 12px var(--primary-glow)}
-.msg-their{background:var(--bubble-their);color:var(--text-dark);border-bottom-left-radius:4px;border:1px solid var(--border-color);box-shadow:0 4px 12px rgba(0,0,0,0.04)}
+.msg-bubble{position:relative;padding:11px 15px;border-radius:20px;font-size:14.5px;line-height:1.45;word-break:break-word;cursor:pointer;}
+.msg-mine{background:var(--primary);color:#fff;border-bottom-right-radius:4px;}
+.msg-their{background:var(--bubble-their);color:var(--text-dark);border-bottom-left-radius:4px;border:1px solid var(--border-color);}
 .msg-time{font-size:10px;color:rgba(255,255,255,.8);display:block;text-align:right;margin-top:4px}
 .msg-their .msg-time{color:var(--text-gray)}
 .msg-img{width:100%;max-width:240px;border-radius:14px;margin-top:4px;display:block}
 .chat-audio{width:220px;max-width:100%;height:38px;border-radius:20px;outline:none;}
-
-.chat-input-area{flex-shrink:0;height:65px;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--nav-bg);border-top:1px solid var(--border-color);box-shadow:0 -4px 15px rgba(0,0,0,.05);transition:opacity 0.2s;}
-.chat-input-area input[type="text"]{flex:1;min-width:0;padding:12px 16px;border-radius:24px;border:1.5px solid var(--border-color);background:var(--input-bg);color:var(--text-dark);outline:none;font-size:14.5px;box-shadow:inset 0 2px 5px rgba(0,0,0,0.02);font-weight:normal;letter-spacing:normal;}
-.chat-input-area input[type="text"]:focus{border-color:var(--primary)}
-.chat-btn{width:42px;height:42px;border-radius:50%;background:var(--primary);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 12px var(--primary-glow);font-size:16px;}
-.chat-btn.media{background:var(--input-bg);color:var(--text-dark);font-size:18px;border:1px solid var(--border-color);box-shadow:none;}
+.chat-input-area{flex-shrink:0;height:65px;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--nav-bg);border-top:1px solid var(--border-color);}
+.chat-input-area input[type="text"]{flex:1;padding:12px 16px;border-radius:24px;border:1.5px solid var(--border-color);background:var(--input-bg);color:var(--text-dark);outline:none;}
+.chat-btn{width:42px;height:42px;border-radius:50%;background:var(--primary);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.chat-btn.media{background:var(--input-bg);color:var(--text-dark);border:1px solid var(--border-color);}
 .recording{animation:pulseRed 1s infinite;color:#ef4444!important;border-color:#ef4444!important}
 .disabled-area {opacity:0.4; pointer-events:none;}
-
-.reaction-badge{position:absolute;bottom:-10px;right:10px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;padding:2px 6px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,0.1);z-index:2;animation:scaleUp 0.2s ease;}
+.reaction-badge{position:absolute;bottom:-10px;right:10px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;padding:2px 6px;font-size:13px;z-index:2;}
 .msg-row.mine .reaction-badge{right:auto;left:10px;}
-.reaction-picker{display:none;position:absolute;top:-45px;right:0;background:var(--modal-bg);border:1px solid var(--border-color);border-radius:20px;padding:6px;gap:8px;box-shadow:0 8px 25px rgba(0,0,0,0.2);z-index:10;animation:fadeUp 0.2s ease;}
+.reaction-picker{display:none;position:absolute;top:-45px;right:0;background:var(--modal-bg);border:1px solid var(--border-color);border-radius:20px;padding:6px;gap:8px;z-index:10;}
 .msg-row.mine .reaction-picker{right:auto;left:0;}
 .reaction-picker.active{display:flex;}
-.r-emoji{font-size:22px;cursor:pointer;transition:transform 0.15s;}
-.r-emoji:active{transform:scale(1.4);}
-
+.r-emoji{font-size:22px;cursor:pointer;}
 .song-count-badge{font-size:12px;font-weight:800;background:var(--primary);color:#fff;padding:4px 11px;border-radius:20px}
-.song-card{background:var(--card-bg);border:1.5px solid var(--border-color);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 5px 16px rgba(0,0,0,.05)}
-.song-card.playing{border-color:var(--primary);box-shadow:0 6px 20px var(--primary-glow)}
+.song-card{background:var(--card-bg);border:1.5px solid var(--border-color);border-radius:18px;padding:14px 16px;margin-bottom:12px;}
 .song-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.song-play-btn{width:44px;height:44px;border-radius:14px;background:var(--primary);color:#fff;border:none;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.song-play-btn{width:44px;height:44px;border-radius:14px;background:var(--primary);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .song-meta{flex:1;min-width:0}
-.song-title{font-size:15px;font-weight:800;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-title{font-size:15px;font-weight:800;}
 .song-sub{font-size:12px;color:var(--text-gray);margin-top:2px}
-.song-del-btn{width:34px;height:34px;border-radius:10px;border:1px solid rgba(239,68,68,.3);background:rgba(239,68,68,.1);color:var(--danger);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.song-del-btn{width:34px;height:34px;border-radius:10px;background:rgba(239,68,68,.1);color:var(--danger);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 .song-audio{width:100%;height:38px;border-radius:10px;margin-top:4px}
-.file-pick-box{border:1.5px dashed var(--primary);border-radius:14px;padding:14px;text-align:center;cursor:pointer;background:var(--input-bg);margin-bottom:14px;font-size:13px;font-weight:600;color:var(--text-dark)}
-.vd-photo-strip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;margin-bottom:8px}
-.vd-thumb{position:relative;width:74px;height:96px;border-radius:12px;overflow:hidden;flex-shrink:0;border:2px solid var(--primary);background:var(--input-bg)}
-.vd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.vd-thumb-del{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;border:none;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.vd-canvas-preview{width:100%;max-width:260px;aspect-ratio:9/16;border-radius:18px;border:2px solid var(--primary);margin:10px auto;display:block;background:#000}
-.vd-player{width:100%;max-width:300px;border-radius:18px;border:2px solid var(--primary);margin:0 auto 14px;display:block;background:#000}
-.profile-upload{width:96px;height:96px;border-radius:50%;margin:10px auto 16px;overflow:hidden;border:3px solid var(--primary);position:relative;cursor:pointer;background:var(--input-bg);box-shadow:0 8px 20px var(--primary-glow)}
+.file-pick-box{border:1.5px dashed var(--primary);border-radius:14px;padding:14px;text-align:center;cursor:pointer;background:var(--input-bg);margin-bottom:14px;font-size:13px;font-weight:600;}
+.profile-upload{width:96px;height:96px;border-radius:50%;margin:10px auto 16px;overflow:hidden;border:3px solid var(--primary);position:relative;cursor:pointer;background:var(--input-bg);}
 .profile-upload img{width:100%;height:100%;object-fit:cover;display:block}
-.profile-cam-badge{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 0;text-align:center}
 .gal-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border-color);background:var(--input-bg)}
 .gal-img{width:100%;height:165px;object-fit:cover;cursor:pointer;display:block}
-.gal-date{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:10px;padding:12px 8px 5px;text-align:right;pointer-events:none}
-
-.help-step{background:var(--input-bg);border:1px solid var(--border-color);border-radius:16px;padding:14px;margin-bottom:12px;text-align:left}
-.help-step h4{font-size:14px;font-weight:800;color:var(--primary);margin-bottom:6px;display:flex;align-items:center;gap:7px}
-.help-step p, .help-step li{font-size:12.5px;color:var(--text-dark);line-height:1.55}
-.help-step ul{padding-left:18px;margin-top:4px}
-.help-code{background:var(--card-bg);border:1px solid var(--border-color);padding:2px 7px;border-radius:6px;font-weight:800;color:var(--primary);font-size:12px}
-
+.gal-date{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:10px;padding:12px 8px 5px;text-align:right;}
 .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);z-index:10000;display:none;align-items:flex-end}
 .modal.active{display:flex}
-.modal.center-modal{align-items:center;justify-content:center;padding:20px;z-index:10500}
+.modal.center-modal{align-items:center;justify-content:center;padding:20px;}
 .modal-content{background:var(--modal-bg);color:var(--text-dark);width:100%;max-width:480px;margin:0 auto;border-radius:28px 28px 0 0;padding:24px;border-top:1px solid var(--border-color);animation:slideUp .24s ease;max-height:88vh;overflow-y:auto}
-.theme-choice-btn{width:100%;padding:13px 16px;border-radius:15px;border:1.5px solid transparent;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
-
 @keyframes scaleUp{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
@@ -221,26 +157,15 @@ input:checked+.slider:before{transform:translateX(20px)}
 @keyframes toastOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-16px)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
 @keyframes heartBeat{0%{transform:scale(1)}100%{transform:scale(1.3)}}
-@keyframes pulseGlow{0%,100%{transform:scale(1);opacity:.82}50%{transform:scale(1.1);opacity:1}}
 @keyframes pulseRed{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
-@keyframes floatUp{0%{transform:translateY(0);opacity:0}15%{opacity:.6}85%{opacity:.4}100%{transform:translateY(-110vh);opacity:0}}
-@keyframes floatUpRot{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.34}85%{opacity:.22}100%{transform:translateY(-110vh) rotate(220deg);opacity:0}}
-@keyframes waveSlide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-@keyframes waveSlideRev{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
-@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
-@keyframes shootingStar{0%{transform:translate(0,0) rotate(-35deg);opacity:0}10%{opacity:1}35%{transform:translate(-340px,240px) rotate(-35deg);opacity:0}100%{opacity:0}}
-@keyframes fireflyFloat{0%,100%{transform:translate(0,0);opacity:.25}25%{transform:translate(18px,-28px);opacity:.95}50%{transform:translate(-14px,-55px);opacity:.5}75%{transform:translate(22px,-80px);opacity:1}}
 </style>
 </head>
 <body class="theme-light">
-
 <div id="splashScreen">
     <i class="fas fa-heart splash-heart"></i>
     <div class="splash-text">Our Universe</div>
 </div>
-
 <div id="themeBg"></div><div id="toastContainer"></div>
-
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
@@ -250,17 +175,13 @@ input:checked+.slider:before{transform:translateX(20px)}
     <div class="menu-item click-anim" onclick="switchTab('home')"><i class="fas fa-home"></i> Dashboard</div>
     <div class="menu-item click-anim" onclick="switchTab('chat')"><i class="fas fa-comments"></i> Full-Screen Chat</div>
     <div class="menu-item click-anim" onclick="switchTab('music')"><i class="fas fa-music"></i> Shared Music</div>
-    <div class="menu-item click-anim" onclick="switchTab('video')"><i class="fas fa-film"></i> Cinematic Video</div>
     <div class="menu-item click-anim" onclick="switchTab('gallery')"><i class="fas fa-images"></i> Shared Space</div>
     <div class="menu-item click-anim" onclick="switchTab('notes')"><i class="fas fa-envelope-open-text"></i> Love Cards</div>
     <div class="menu-item click-anim" onclick="openDisplayMode()"><i class="fas fa-palette theme-badge-icon"></i> Themes & Color</div>
     <div class="menu-item click-anim" onclick="switchTab('profiles')"><i class="fas fa-user-circle"></i> Profiles & Connect</div>
     <div class="menu-item click-anim" onclick="switchTab('settings')"><i class="fas fa-cloud-upload-alt"></i> OTP Settings</div>
-    <div class="menu-item click-anim" onclick="openHelpModal()"><i class="fas fa-question-circle"></i> Help & User Guide (အသုံးပြုနည်း)</div>
 </div>
-
 <div class="app-shell" id="mainShell">
-    
     <div class="top-nav">
         <div class="nav-icon click-anim" onclick="openSidebar()"><i class="fas fa-bars"></i></div>
         <div class="brand-title"><i class="fas fa-heart theme-brand-icon"></i> <span>Forever</span></div>
@@ -269,9 +190,7 @@ input:checked+.slider:before{transform:translateX(20px)}
             <div class="noti-badge" id="notiBadge"></div>
         </div>
     </div>
-
     <div class="view-container">
-        
         <main id="homeTab" class="tab-view active">
             <div class="avatar-section">
                 <div class="avatar-group click-anim" onclick="openPartnerModal()">
@@ -310,28 +229,7 @@ input:checked+.slider:before{transform:translateX(20px)}
                 </div>
                 <i class="fas fa-chevron-right" style="color:var(--primary);"></i>
             </div>
-            <div class="action-card click-anim" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;margin-bottom:12px;" onclick="switchTab('video')">
-                <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-                    <div style="width:44px;height:44px;border-radius:14px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fas fa-film"></i></div>
-                    <div style="min-width:0;">
-                        <div style="font-weight:800;font-size:15px;">Memory Video</div>
-                        <div style="font-size:12px;color:var(--text-gray);">Cinematic Auto Edit (Up to 12 Photos / 40s)</div>
-                    </div>
-                </div>
-                <i class="fas fa-chevron-right" style="color:var(--primary);"></i>
-            </div>
-            <div class="action-card click-anim" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;" onclick="openHelpModal()">
-                <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-                    <div style="width:44px;height:44px;border-radius:14px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;"><i class="fas fa-book-open"></i></div>
-                    <div style="min-width:0;">
-                        <div style="font-weight:800;font-size:15px;">User Guide & Help</div>
-                        <div style="font-size:12px;color:var(--text-gray);">Bot Username နှင့် App အသုံးပြုနည်း</div>
-                    </div>
-                </div>
-                <i class="fas fa-chevron-right" style="color:var(--primary);"></i>
-            </div>
         </main>
-
         <main id="chatTab" class="tab-view">
             <div class="chat-container">
                 <div class="chat-header click-anim" style="cursor:pointer;" onclick="openPartnerModal()">
@@ -342,20 +240,16 @@ input:checked+.slider:before{transform:translateX(20px)}
                     </div>
                 </div>
                 <div class="chat-messages" id="chatWindow" onclick="closeAllReactions()"></div>
-                
                 <div class="chat-input-area" id="chatInputBlock">
                     <input type="file" id="chatImageInput" accept="image/*" hidden onchange="sendChatImage(event)">
                     <button class="chat-btn media click-anim" onclick="document.getElementById('chatImageInput').click()"><i class="fas fa-image"></i></button>
-                    
                     <input type="file" id="chatAudioFallback" accept="audio/*,video/*" hidden onchange="sendChatAudioFile(event)">
                     <button class="chat-btn media click-anim" id="btnRecordVoice" onclick="toggleVoiceRecord()"><i class="fas fa-microphone"></i></button>
-                    
-                    <input type="text" id="chatTextInput" placeholder="Write a message..." style="text-align:left;font-weight:normal;letter-spacing:normal;" onkeypress="if(event.key==='Enter') sendChatText()">
+                    <input type="text" id="chatTextInput" placeholder="Write a message..." style="text-align:left;font-weight:normal;" onkeypress="if(event.key==='Enter') sendChatText()">
                     <button class="chat-btn click-anim" onclick="sendChatText()"><i class="fas fa-paper-plane"></i></button>
                 </div>
             </div>
         </main>
-
         <main id="musicTab" class="tab-view">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
                 <h2 class="section-title" style="margin-bottom:0;"><i class="fas fa-music"></i> Shared Music</h2>
@@ -364,66 +258,17 @@ input:checked+.slider:before{transform:translateX(20px)}
             <div class="action-card" id="songUploadCard">
                 <h4 style="font-size:15px;font-weight:800;margin-bottom:12px;"><i class="fas fa-cloud-upload-alt" style="color:var(--primary);"></i> Add Favorite Song</h4>
                 <div class="input-group">
-                    <input type="text" id="songTitleInput" class="clean-input" placeholder="e.g. Our Special Song ❤️" style="text-align:left;font-weight:normal;letter-spacing:normal;" maxlength="80">
+                    <input type="text" id="songTitleInput" class="clean-input" placeholder="e.g. Our Special Song ❤️" maxlength="80">
                 </div>
                 <input type="file" id="songFileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden onchange="onSongFilePicked(event)">
                 <div class="file-pick-box click-anim" onclick="document.getElementById('songFileInput').click()">
                     <i class="fas fa-file-audio" style="font-size:20px;color:var(--primary);display:block;margin-bottom:6px;"></i>
-                    <span id="songFileLabel">Tap to select audio file (MP3, M4A, WAV)</span>
+                    <span id="songFileLabel">Tap to select audio file</span>
                 </div>
                 <button class="btn-primary click-anim" id="btnUploadSong" onclick="uploadSong()"><i class="fas fa-plus-circle"></i> Upload & Share</button>
             </div>
             <div id="songsList"></div>
         </main>
-
-        <main id="videoTab" class="tab-view">
-            <h2 class="section-title"><i class="fas fa-film"></i> Cinematic Video</h2>
-            <div class="action-card">
-                <div class="input-group" style="margin-top:0;">
-                    <label>Video Title</label>
-                    <input type="text" id="vdTitleInput" class="clean-input" placeholder="e.g. Our Love Story ❤️" style="text-align:left;font-weight:normal;letter-spacing:normal;" maxlength="60">
-                </div>
-                <div class="input-group">
-                    <label>Photos for Video (<span id="vdPhotoCount">0</span>/12)</label>
-                    <div style="display:flex;gap:8px;margin-bottom:10px;">
-                        <input type="file" id="vdPhotoFileInput" accept="image/*" multiple hidden onchange="onVdPhotosPicked(event)">
-                        <button class="btn-sub click-anim" style="flex:1;padding:11px;font-size:13px;" onclick="document.getElementById('vdPhotoFileInput').click()"><i class="fas fa-mobile-alt"></i> From Phone</button>
-                        <button class="btn-sub click-anim" style="flex:1;padding:11px;font-size:13px;" onclick="loadGalleryIntoVideo()"><i class="fas fa-cloud"></i> From Gallery</button>
-                    </div>
-                    <div id="vdPhotoStrip" class="vd-photo-strip" style="display:none;"></div>
-                </div>
-                <div class="input-group">
-                    <label>Video Duration</label>
-                    <select id="vdDurationSelect" class="clean-input click-anim" style="text-align:left;font-weight:normal;letter-spacing:normal;">
-                        <option value="15">15 Seconds (Quick Reel)</option>
-                        <option value="25">25 Seconds (Sweet Memory)</option>
-                        <option value="40" selected>40 Seconds (Full Cinematic Story)</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label>Background Music</label>
-                    <select id="vdMusicSelect" class="clean-input click-anim" style="text-align:left;font-weight:normal;letter-spacing:normal;" onchange="onVdMusicSelectChange()"></select>
-                    <input type="file" id="vdLocalAudioInput" accept="audio/*" hidden onchange="onVdLocalAudioPicked(event)">
-                    <div id="vdLocalAudioWrap" style="display:none;margin-bottom:12px;">
-                        <button class="btn-sub click-anim" style="font-size:13px;padding:11px;" onclick="document.getElementById('vdLocalAudioInput').click()"><i class="fas fa-music"></i> <span id="vdLocalAudioLabel">Pick Audio File</span></button>
-                    </div>
-                </div>
-                <button class="btn-primary click-anim" id="btnGenVideo" onclick="generateMemoryVideo()"><i class="fas fa-wand-magic-sparkles"></i> Generate Cinematic Video</button>
-                <div id="vdProgressWrap" style="display:none;margin-top:14px;text-align:center;">
-                    <canvas id="vdCanvas" width="540" height="960" class="vd-canvas-preview"></canvas>
-                    <div class="progress-track" style="margin:10px 0 6px;"><div class="progress-fill" id="vdProgressBar" style="width:0%;"></div></div>
-                    <p id="vdProgressText" style="font-size:12.5px;font-weight:700;color:var(--primary);">Rendering... 0%</p>
-                </div>
-            </div>
-            <div class="action-card" id="vdResultCard" style="display:none;text-align:center;">
-                <video id="vdResultPlayer" class="vd-player" controls playsinline></video>
-                <div style="display:flex;flex-direction:column;gap:10px;">
-                    <button class="btn-primary click-anim" id="btnSendVdTg" onclick="sendVideoToTelegram()"><i class="fab fa-telegram-plane"></i> Send to Telegram</button>
-                    <a id="btnDownloadVd" class="btn-sub click-anim" style="text-decoration:none;" download="couple_memory.webm"><i class="fas fa-download"></i> Download Video</a>
-                </div>
-            </div>
-        </main>
-
         <main id="profilesTab" class="tab-view">
             <h2 class="section-title"><i class="fas fa-user-circle"></i> Profiles & Connect</h2>
             <div class="action-card" style="text-align:center;">
@@ -431,16 +276,15 @@ input:checked+.slider:before{transform:translateX(20px)}
                 <input type="file" id="editMyPic" accept="image/*" hidden onchange="updateMyPicPreview(event)">
                 <div class="profile-upload click-anim" onclick="document.getElementById('editMyPic').click()">
                     <img id="myPicPrev" src="" alt="My Profile" onerror="this.src=DEFAULT_ME_PIC">
-                    <div class="profile-cam-badge"><i class="fas fa-camera"></i></div>
                 </div>
-                <input type="text" id="editMyName" class="clean-input" style="text-align:center;font-weight:700;letter-spacing:normal;" placeholder="Your Name" oninput="markProfileDirty()">
+                <input type="text" id="editMyName" class="clean-input" style="text-align:center;font-weight:700;" placeholder="Your Name" oninput="markProfileDirty()">
                 <div id="unsavedProfileHint" class="unsaved-hint"><i class="fas fa-info-circle"></i> Unsaved changes</div>
                 <button class="btn-primary click-anim" onclick="saveMyProfile()"><i class="fas fa-save"></i> Save Profile</button>
             </div>
             <div class="action-card">
                 <h4 style="font-size:15px;font-weight:800;margin-bottom:14px;"><i class="fas fa-link" style="color:var(--primary);"></i> Connect Partner</h4>
                 <div id="partnerRequestForm" class="input-group">
-                    <input type="text" id="partnerIdInput" class="clean-input" placeholder="Paste Partner's ID here" style="text-align:left;font-weight:normal;letter-spacing:normal;">
+                    <input type="text" id="partnerIdInput" class="clean-input" placeholder="Paste Partner's ID here">
                     <button class="btn-primary click-anim" onclick="sendPartnerRequest()"><i class="fas fa-user-plus"></i> Send Request</button>
                 </div>
                 <div id="partnerStatusBox" class="status-box" style="display:none;">
@@ -451,18 +295,8 @@ input:checked+.slider:before{transform:translateX(20px)}
                 </div>
             </div>
         </main>
-
         <main id="settingsTab" class="tab-view">
             <h2 class="section-title"><i class="fas fa-cog"></i> Settings & OTP</h2>
-            <div class="action-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <h4 style="font-size:15px;font-weight:800;"><i class="fas fa-volume-up" style="color:var(--primary);"></i> Sound Effects (SFX)</h4>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="sfxToggle" onchange="toggleSfx()">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-            </div>
             <div class="action-card">
                 <h4 style="font-size:15px;font-weight:800;margin-bottom:6px;"><i class="fab fa-telegram-plane" style="color:var(--primary);"></i> Telegram OTP Login</h4>
                 <p style="font-size:12px;color:var(--text-gray);margin-bottom:10px;">Bot: <strong id="settingsBotUser" style="color:var(--primary);">Loading...</strong></p>
@@ -482,7 +316,7 @@ input:checked+.slider:before{transform:translateX(20px)}
                     <div class="status-title"><i class="fas fa-check-circle"></i> Logged In!</div>
                     <div class="status-sub">Your App ID: <strong id="connectedCloudIdText"></strong></div>
                     <button class="btn-sub click-anim" style="margin-top:10px;" onclick="copyMyId()"><i class="far fa-copy"></i> Copy ID</button>
-                    <button class="btn-danger click-anim" style="margin-top:10px;" onclick="confirmUnlinkTelegram()"><i class="fas fa-trash-alt"></i> Wipe Data & Logout</button>
+                    <button class="btn-danger click-anim" style="margin-top:10px;" onclick="confirmUnlinkTelegram()"><i class="fas fa-trash-alt"></i> Logout</button>
                 </div>
             </div>
             <div class="action-card">
@@ -490,11 +324,10 @@ input:checked+.slider:before{transform:translateX(20px)}
                 <div class="swatch-grid" id="accentSwatchesSettings"></div>
                 <input type="color" id="primaryColorPick" oninput="selectAccentColor(this.value, false)" style="width:100%;height:44px;border:1px solid var(--border-color);background:var(--input-bg);border-radius:12px;margin-bottom:14px;padding:4px;">
                 <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Start Date</label>
-                <input type="date" id="editDate" class="clean-input" style="text-align:left;font-weight:normal;letter-spacing:normal;">
+                <input type="date" id="editDate" class="clean-input">
                 <button class="btn-primary click-anim" onclick="saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
             </div>
         </main>
-        
         <main id="galleryTab" class="tab-view">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px;">
                 <h2 class="section-title" style="margin-bottom:0;"><i class="fas fa-images"></i> Shared Gallery</h2>
@@ -505,23 +338,20 @@ input:checked+.slider:before{transform:translateX(20px)}
             </div>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;" id="galleryList"></div>
         </main>
-        
         <main id="notesTab" class="tab-view">
             <h2 class="section-title"><i class="fas fa-envelope-open-text"></i> Love Cards</h2>
             <div class="action-card">
-                <input type="text" id="noteTitle" class="clean-input" placeholder="Title" style="text-align:left;font-weight:normal;letter-spacing:normal;">
-                <textarea id="noteBody" class="clean-input" rows="4" placeholder="Write your feelings..." style="text-align:left;font-weight:normal;letter-spacing:normal;"></textarea>
+                <input type="text" id="noteTitle" class="clean-input" placeholder="Title">
+                <textarea id="noteBody" class="clean-input" rows="4" placeholder="Write your feelings..."></textarea>
                 <button class="btn-primary click-anim" onclick="submitNote()"><i class="fas fa-envelope"></i> Save Card</button>
             </div>
             <div id="notesList" style="display:flex;flex-direction:column;gap:12px;"></div>
         </main>
     </div>
-
     <div class="bottom-nav">
         <button class="nav-btn active click-anim" data-tab="home" onclick="switchTab('home',this)"><i class="fas fa-home"></i><span>Home</span></button>
         <button class="nav-btn click-anim" data-tab="chat" onclick="switchTab('chat',this)"><i class="fas fa-comment-dots"></i><span>Chat</span></button>
         <button class="nav-btn click-anim" data-tab="music" onclick="switchTab('music',this)"><i class="fas fa-music"></i><span>Music</span></button>
-        <button class="nav-btn click-anim" data-tab="video" onclick="switchTab('video',this)"><i class="fas fa-film"></i><span>Video</span></button>
         <button class="nav-btn click-anim" data-tab="gallery" onclick="switchTab('gallery',this)"><i class="fas fa-images"></i><span>Gallery</span></button>
         <button class="nav-btn click-anim" data-tab="settings" onclick="switchTab('settings',this)"><i class="fas fa-cog"></i><span>Settings</span></button>
     </div>
@@ -533,20 +363,9 @@ input:checked+.slider:before{transform:translateX(20px)}
             <h3 style="font-size:19px;font-weight:800;"><i class="fas fa-palette" style="color:var(--primary);margin-right:6px;"></i> Themes & Color</h3>
             <button class="close-btn click-anim" onclick="closeModal('displayModal')"><i class="fas fa-times"></i></button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:14px;">
-            <button class="theme-choice-btn click-anim" style="background:linear-gradient(135deg,#fff0f5,#ffd6e7);color:#9d174d;border-color:#fbcfe8;" onclick="setTheme('theme-light')"><span><i class="fas fa-heart"></i> Light Romance</span><i class="fas fa-sparkles"></i></button>
-            <button class="theme-choice-btn click-anim" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;" onclick="setTheme('theme-night')"><span><i class="fas fa-moon"></i> Midnight Night</span><i class="fas fa-star"></i></button>
-            <button class="theme-choice-btn click-anim" style="background:linear-gradient(135deg,#302b63,#1a143a);color:#f3e8ff;" onclick="setTheme('theme-galaxy')"><span><i class="fas fa-meteor"></i> Cosmic Galaxy</span><i class="fas fa-sparkles"></i></button>
-            <button class="theme-choice-btn click-anim" style="background:linear-gradient(135deg,#cffafe,#67e8f9);color:#0c4a6e;" onclick="setTheme('theme-ocean')"><span><i class="fas fa-water"></i> Ocean Wave</span><i class="fas fa-circle"></i></button>
-            <button class="theme-choice-btn click-anim" style="background:linear-gradient(135deg,#fbcfe8,#f9a8d4);color:#831843;" onclick="setTheme('theme-rose')"><span><i class="fas fa-spa"></i> Velvet Rose Gold</span><i class="fas fa-gem"></i></button>
-            <button class="theme-choice-btn click-anim" style="background:linear-gradient(135deg,#bbf7d0,#86efac);color:#14532d;" onclick="setTheme('theme-forest')"><span><i class="fas fa-leaf"></i> Emerald Forest</span><i class="fas fa-seedling"></i></button>
-            <button class="theme-choice-btn click-anim" style="background:linear-gradient(135deg,#fed7aa,#fdba74);color:#7c2d12;" onclick="setTheme('theme-sunset')"><span><i class="fas fa-sun"></i> Golden Sunset</span><i class="fas fa-cloud-sun"></i></button>
-        </div>
-        <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;text-align:left;">Accent Color</label>
         <div class="swatch-grid" id="accentSwatchesModal"></div>
     </div>
 </div>
-
 <div class="modal" id="notiModal">
     <div class="modal-content">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
@@ -556,46 +375,6 @@ input:checked+.slider:before{transform:translateX(20px)}
         <div id="notiList" style="display:flex;flex-direction:column;gap:10px;"></div>
     </div>
 </div>
-
-<div class="modal" id="helpModal">
-    <div class="modal-content">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-            <h3 style="font-size:19px;font-weight:800;"><i class="fas fa-question-circle" style="color:var(--primary);margin-right:6px;"></i> App အကြောင်းနှင့် အသုံးပြုနည်း</h3>
-            <button class="close-btn click-anim" onclick="closeModal('helpModal')"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="help-step">
-            <h4><i class="fas fa-heart"></i> ၁။ Our Universe App အကြောင်း</h4>
-            <p><strong>Our Universe</strong> သည် ချစ်သူနှစ်ဦးအတွက် သီးသန့်ဖန်တီးထားသော Private Couple App ဖြစ်ပါသည်။ အမှတ်တရဓာတ်ပုံများ၊ သီချင်းများ၊ ဗီဒီယိုများနှင့် စကားပြောခန်းတို့ကို Telegram Cloud နှင့် ချိတ်ဆက်ပြီး လုံခြုံစွာ အသုံးပြုနိုင်ပါသည်။</p>
-        </div>
-        <div class="help-step">
-            <h4><i class="fab fa-telegram-plane"></i> ၂။ Telegram Bot နှင့် Login ဝင်နည်း</h4>
-            <ul>
-                <li>Telegram တွင် <span class="help-code" id="helpBotUsername">@OurUniverseBot</span> ကို ရှာပြီး <span class="help-code">/start</span> နှိပ်ပါ။</li>
-                <li>Bot ထဲတွင် <span class="help-code">/login</span> ဟု ရိုက်ပို့ပါက သင့်ရဲ့ <strong>Telegram ID</strong> ဂဏန်းကို ပြပေးပါမည်။</li>
-                <li>App ၏ <strong>Settings</strong> ထဲသို့သွားပြီး ထို ID ကိုထည့်ကာ <strong>Send OTP</strong> နှိပ်ပါ။ Bot မှ ပို့ပေးသော ဂဏန်း ၅ လုံး OTP ကို ရိုက်ထည့်၍ Login ဝင်ပါ။</li>
-            </ul>
-        </div>
-        <div class="help-step">
-            <h4><i class="fas fa-link"></i> ၃။ Partner ချိတ်ဆက်နည်း နှင့် ဖြုတ်နည်း</h4>
-            <ul>
-                <li><strong>ချိတ်ဆက်ရန်:</strong> Settings မှ မိမိ၏ App ID ကို Copy ယူပြီး Partner ထံပို့ပါ။ <strong>Profiles & Connect</strong> ထဲတွင် Partner ၏ ID ကိုထည့်ပြီး <strong>Send Request</strong> နှိပ်ပါ။ တစ်ဖက်လူ၏ ညာဘက်အပေါ် ခေါင်းလောင်း (🔔) ထဲတွင် <strong>Accept</strong> နှိပ်လိုက်ပါက ချိတ်ဆက်မှု ပြီးမြောက်ပါပြီ။</li>
-                <li><strong>Data သိမ်းဆည်းမှု:</strong> တင်ထားသော Gallery ပုံများ၊ သီချင်းများ၊ Love Cards များ၊ နာမည်နှင့် Anniversary ရက်စွဲများကို မိမိ ID နှင့် Database တွင် သိမ်းထားသောကြောင့် Unlink ဖြုတ်ပြီး ပြန်ချိတ်လျှင်လည်း ပြန်ပေါ်နေပါမည်။</li>
-                <li><strong>Chat Auto ဖျက်ခြင်း:</strong> Partner Unlink ဖြုတ်လိုက်သည်နှင့် နှစ်ဦးကြား ပြောထားသော စာ၊ ပုံနှင့် Voice Chat များအားလုံး Database မှ <strong>Auto အပြီးတိုင် ပျက်သွားပါမည်</strong>။</li>
-            </ul>
-        </div>
-        <div class="help-step">
-            <h4><i class="fas fa-star"></i> ၄။ အဓိက လုပ်ဆောင်ချက်များ</h4>
-            <ul>
-                <li><strong>Full-Screen Chat:</strong> Partner ချိတ်ဆက်ပြီးမှ စာ၊ ဓာတ်ပုံနှင့် အသံ (Voice) ပို့နိုင်ပါသည်။ စာကို နှိပ်၍ ❤️ 👍 😂 🥺 React ပေးနိုင်ပါသည်။</li>
-                <li><strong>Shared Music:</strong> စုံတွဲအကြိုက်ဆုံး သီချင်း ၃ ပုဒ်အထိ တင်ပြီး အတူနားဆင်နိုင်ပါသည်။</li>
-                <li><strong>Cinematic Video:</strong> ဓာတ်ပုံ <strong>၁၂ ပုံအထိ</strong> ရွေးချယ်ပြီး <strong>40s အထိ</strong> နောက်ခံသီချင်းနှင့် Edit ဗီဒီယို ထုတ်ယူကာ Telegram သို့ တိုက်ရိုက်ပို့နိုင်ပါသည်။</li>
-                <li><strong>Themes & Color:</strong> Background Animation ပါဝင်သော Theme ၇ မျိုးနှင့် အရောင်များကို စိတ်ကြိုက်ပြောင်းလဲနိုင်ပါသည်။</li>
-            </ul>
-        </div>
-        <button class="btn-primary click-anim" onclick="closeModal('helpModal')">နားလည်ပါပြီ ❤️</button>
-    </div>
-</div>
-
 <div class="modal center-modal" id="partnerViewModal">
     <div class="card-modal">
         <div class="profile-upload" style="cursor:default;"><img id="pvPic" src="" alt="Partner" onerror="this.src=DEFAULT_PT_PIC"></div>
@@ -604,7 +383,6 @@ input:checked+.slider:before{transform:translateX(20px)}
         <button class="btn-primary click-anim" onclick="closeModal('partnerViewModal')">Close</button>
     </div>
 </div>
-
 <div class="modal center-modal" id="confirmModal">
     <div class="card-modal" style="max-width:340px;padding:24px;">
         <h3 id="confirmModalTitle" style="font-size:18px;font-weight:800;margin-bottom:8px;">Are you sure?</h3>
@@ -617,34 +395,36 @@ input:checked+.slider:before{transform:translateX(20px)}
 </div>
 
 <script>
-/*========================================================================*/
-/* 🔗 API BASE URL - BACKEND CONNECTION                                   */
-/*========================================================================*/
+// ==========================================
+// 🔗 API_BASE ကို သင်၏ ngrok URL ဖြင့် အစားထိုးပါ
 const API_BASE = "https://goldfish-cassette-tiptoeing.ngrok-free.dev";
-/*========================================================================*/
+// ==========================================
 
-const buildUrl = (path) => path.startsWith("http") ? path : `${API_BASE}${path}`;
+// ✅ ဤ Function သည် backend ကို လှမ်းခေါ်တိုင်း ngrok-skip-browser-warning ကို အလိုလို ထည့်ပေးပါမည်။
+async function apiFetch(endpoint, options = {}) {
+    const url = endpoint.startsWith("http") ? endpoint : `${API_BASE}${endpoint}`;
+    const headers = options.headers || {};
+    
+    // Ngrok Warning ကျော်ရန် Header 
+    headers["ngrok-skip-browser-warning"] = "true";
+    if (typeof tgId !== 'undefined' && tgId) { headers["X-User-ID"] = tgId; }
+    
+    // FormData မဟုတ်ပါက Content-Type ထည့်ရန်
+    if (options.body && typeof options.body === "string" && !headers["Content-Type"]) {
+        headers["Content-Type"] = "application/json";
+    }
+    return fetch(url, { ...options, headers });
+}
 
 var DEFAULT_ME_PIC = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffd6e7"/><circle cx="50" cy="38" r="18" fill="#ff4d85"/><path d="M20 90 C20 65 80 65 80 90 Z" fill="#ff4d85"/></svg>');
 var DEFAULT_PT_PIC = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#e0e7ff"/><circle cx="50" cy="38" r="18" fill="#6366f1"/><path d="M20 90 C20 65 80 65 80 90 Z" fill="#6366f1"/></svg>');
 var ACCENT_COLORS = ["#ff4d85","#e11d48","#ea580c","#f59e0b","#16a34a","#0d9488","#0284c7","#2563eb","#6366f1","#9333ea","#ec4899","#64748b"];
-var THEME_META = {
-    "theme-light":  { name:"Light Romance",    color:"#ff4d85", brand:"fa-heart",  center:"fa-heart",     badge:"fa-heart" },
-    "theme-night":  { name:"Midnight Night",   color:"#818cf8", brand:"fa-moon",   center:"fa-star",      badge:"fa-moon" },
-    "theme-galaxy": { name:"Cosmic Galaxy",    color:"#c084fc", brand:"fa-meteor", center:"fa-star",      badge:"fa-meteor" },
-    "theme-ocean":  { name:"Ocean Wave",       color:"#0284c7", brand:"fa-water",  center:"fa-anchor",    badge:"fa-water" },
-    "theme-rose":   { name:"Velvet Rose Gold", color:"#e11d48", brand:"fa-spa",    center:"fa-gem",       badge:"fa-spa" },
-    "theme-forest": { name:"Emerald Forest",   color:"#16a34a", brand:"fa-leaf",   center:"fa-seedling",  badge:"fa-leaf" },
-    "theme-sunset": { name:"Golden Sunset",    color:"#ea580c", brand:"fa-sun",    center:"fa-cloud-sun", badge:"fa-sun" }
-};
 
 var config = null, currentTheme = "theme-light", tgId = "", partnerId = "";
 var myProfile = { name:"Me", pic:DEFAULT_ME_PIC }, ptProfile = { name:"Partner", pic:DEFAULT_PT_PIC };
 var notiTimer = null, chatTimer = null, partnerSyncTimer = null;
 var lastChatKey = "", lastSongsKey = "";
 var mediaRecorder = null, audioChunks = [];
-var vdPhotos = [], vdLocalAudioFile = null, lastGeneratedVideoBlob = null, lastGeneratedVideoExt = "webm";
-
 var profileDirty = false, pendingMyPic = null;
 var songsCache = [], notiCache = [], galleryCache = [];
 var confirmCallback = null;
@@ -654,7 +434,6 @@ function sGet(k) { try { return localStorage.getItem(k); } catch (e) { return nu
 function sDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 function safeParse(s, fb) { if (!s) return fb; try { return JSON.parse(s); } catch (e) { return fb; } }
 function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
-
 function myProfKey(id) { return id ? ("cp_my_prof_" + id) : "cp_my_prof_local"; }
 function ptProfKey(id) { return id ? ("cp_pt_prof_" + id) : "cp_pt_prof_local"; }
 function ptIdKey(id)   { return id ? ("cp_partner_" + id) : "cp_partner_local"; }
@@ -672,7 +451,6 @@ function playSfx() {
         osc.start(ac.currentTime); osc.stop(ac.currentTime + 0.1);
     } catch(e){}
 }
-function toggleSfx() { config.sfx = document.getElementById("sfxToggle").checked; sSet("cp_conf", JSON.stringify(config)); if(config.sfx) playSfx(); }
 document.addEventListener("click", function(e) { if (e.target.closest(".click-anim")) playSfx(); });
 
 function showToast(title, msg, type) {
@@ -687,156 +465,68 @@ function askConfirm(title, msg, okText, isDanger) {
         document.getElementById("confirmModalTitle").innerText = title;
         document.getElementById("confirmModalMsg").innerText = msg;
         var okBtn = document.getElementById("confirmModalOkBtn");
-        if (okBtn) {
-            okBtn.innerText = okText || "Confirm";
-            okBtn.style.background = isDanger ? "var(--danger)" : "var(--primary)";
-        }
+        if (okBtn) { okBtn.innerText = okText || "Confirm"; okBtn.style.background = isDanger ? "var(--danger)" : "var(--primary)"; }
         document.getElementById("confirmModal").classList.add("active");
     });
 }
 function resolveConfirm(res) { document.getElementById("confirmModal").classList.remove("active"); if (confirmCallback) { var cb = confirmCallback; confirmCallback = null; cb(res); } }
-
 function openPartnerModal() {
     document.getElementById("pvPic").src = ptProfile.pic || DEFAULT_PT_PIC;
     document.getElementById("pvName").innerText = ptProfile.name || "Partner";
     document.getElementById("pvStatus").innerText = partnerId ? ("Connected ❤️ (" + getDaysTogether() + " Days Together)") : "Not connected yet";
     document.getElementById("partnerViewModal").classList.add("active");
 }
-function openNotiModal() {
-    fetchNotis();
-    document.getElementById("notiModal").classList.add("active");
-}
-function openHelpModal() {
-    closeSidebar();
-    document.getElementById("helpModal").classList.add("active");
-}
+function openNotiModal() { fetchNotis(); document.getElementById("notiModal").classList.add("active"); }
 
 async function loadBotInfo() {
     try {
-        var r = await fetch(buildUrl("/api/bot_info"), { headers: { "ngrok-skip-browser-warning": "true" } }), d = await r.json();
+        var r = await apiFetch("/api/bot_info");
+        var d = await r.json();
         if (d.ok && d.bot_username) {
             var tag = "@" + d.bot_username;
-            var el1 = document.getElementById("helpBotUsername");
             var el2 = document.getElementById("settingsBotUser");
-            if (el1) el1.innerText = tag;
             if (el2) el2.innerText = tag;
         }
-    } catch (e) {}
+    } catch (e) { console.error("Bot info fetch error:", e); }
 }
 
 function bootApp() {
-    // ALWAYS force Splash Screen to hide after 1.5 seconds even if something fails
+    // 🛡️ Error တက်ခဲ့လျှင်တောင် Splash Screen ၂ စက္ကန့်နေလျှင် အတင်းပျောက်သွားစေရန် (Fallback)
     setTimeout(function() { 
         var splash = document.getElementById("splashScreen"); 
-        if (splash) { 
+        if (splash && splash.style.display !== "none") { 
             splash.style.opacity = "0"; 
             setTimeout(function(){ splash.style.display = "none"; }, 600); 
         } 
-    }, 1500);
+    }, 2000);
 
     try {
-        var prevTg = sGet("cp_tg") || "";
-        try { var urlParams = new URLSearchParams(window.location.search); if(urlParams.has("tg_id")) window.history.replaceState(null, document.title, window.location.pathname); } catch(e) {}
-        tgId = prevTg;
+        tgId = sGet("cp_tg") || "";
         var conf = safeParse(sGet("cp_conf"), null);
-        currentTheme = sGet("cp_theme") || "theme-light";
-        
         myProfile = safeParse(sGet(myProfKey(tgId)), { name:"Me", pic:DEFAULT_ME_PIC });
         partnerId = sGet(ptIdKey(tgId)) || "";
         ptProfile = safeParse(sGet(ptProfKey(tgId)), { name:"Partner", pic:DEFAULT_PT_PIC });
-        galleryCache = safeParse(sGet(galCacheKey(tgId)), []);
-        songsCache = safeParse(sGet(songCacheKey(tgId)), []);
-
         if (!conf) { config = { date: new Date().toISOString().split("T")[0], primary: "#ff4d85", sfx: true }; sSet("cp_conf", JSON.stringify(config)); } 
-        else { config = conf; if (config.sfx === undefined) config.sfx = true; }
+        else { config = conf; }
         
-        document.getElementById("sfxToggle").checked = config.sfx;
-        applyThemeVisuals(currentTheme, false);
+        applyThemeVisuals("theme-light", false);
         loadBotInfo();
         initApp();
-    } catch (err) {}
+        
+        // ဖျောက်ပေးရန်
+        var splash = document.getElementById("splashScreen");
+        if(splash) { splash.style.opacity = "0"; setTimeout(function(){ splash.style.display = "none"; }, 600); }
+    } catch (err) { console.error(err); }
 }
 
-function selectAccentColor(hex, notify) { config.primary = hex; sSet("cp_conf", JSON.stringify(config)); document.getElementById("primaryColorPick").value = hex; applyThemeVisuals(currentTheme, false); if (notify) showToast("Color Updated", "New accent color applied!", "theme"); }
+function selectAccentColor(hex, notify) { config.primary = hex; sSet("cp_conf", JSON.stringify(config)); document.getElementById("primaryColorPick").value = hex; applyThemeVisuals("theme-light", false); if (notify) showToast("Color Updated", "New accent color applied!", "theme"); }
 function applyThemeVisuals(theme, updateAccent) {
-    currentTheme = THEME_META[theme] ? theme : "theme-light";
-    document.body.className = currentTheme;
-    var m = THEME_META[currentTheme];
-    if (updateAccent && config) { config.primary = m.color; sSet("cp_conf", JSON.stringify(config)); }
-    var col = (config && config.primary) ? config.primary : m.color;
+    var col = (config && config.primary) ? config.primary : "#ff4d85";
     document.documentElement.style.setProperty("--primary", col); document.documentElement.style.setProperty("--primary-glow", col + "52");
     document.getElementById("primaryColorPick").value = col;
     var html = ACCENT_COLORS.map(function(hex) { var isAct = hex.toLowerCase() === col.toLowerCase(); return '<button type="button" class="color-swatch click-anim' + (isAct ? ' active' : '') + '" style="background:' + hex + ';" onclick="selectAccentColor(\'' + hex + '\',true)"></button>'; }).join("");
     document.getElementById("accentSwatchesSettings").innerHTML = html;
-    var mSw = document.getElementById("accentSwatchesModal");
-    if (mSw) mSw.innerHTML = html;
-    
-    document.querySelectorAll(".theme-brand-icon").forEach(function(el) { el.className = "theme-brand-icon fas " + m.brand; });
-    document.querySelectorAll(".theme-center-icon").forEach(function(el) { el.className = "theme-center-icon fas " + m.center; });
-    document.querySelectorAll(".theme-badge-icon").forEach(function(el) { el.className = "theme-badge-icon fas " + m.badge; });
-
-    renderThemeBg(currentTheme);
-}
-
-function renderThemeBg(theme) {
-    var bg = document.getElementById("themeBg"), html = "", i;
-    if (theme === "theme-ocean") {
-        var waveSvg = '<svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="width:100%;height:115px;"><path d="M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z" fill="#0284c7"/></svg>';
-        html += '<div class="ocean-wave">' + waveSvg + '</div><div class="ocean-wave w2">' + waveSvg + '</div>';
-        for (i = 0; i < 16; i++) {
-            var sz = 10 + Math.round(Math.random() * 18);
-            html += '<div class="ambient-bubble" style="width:'+sz+'px;height:'+sz+'px;left:'+(Math.random()*96)+'%;animation-duration:'+(6+Math.random()*6)+'s;animation-delay:'+(Math.random()*4)+'s;"></div>';
-        }
-    } else if (theme === "theme-night") {
-        html += '<div class="night-moon"><i class="fas fa-moon"></i></div>';
-        for (i = 0; i < 32; i++) {
-            var st = 2 + Math.round(Math.random() * 2);
-            html += '<div class="ambient-star" style="width:'+st+'px;height:'+st+'px;left:'+(Math.random()*100)+'%;top:'+(Math.random()*85)+'%;animation-duration:'+(1.8+Math.random()*3)+'s;animation-delay:'+(Math.random()*3)+'s;"></div>';
-        }
-        for (i = 0; i < 3; i++) {
-            html += '<div class="shooting-star" style="top:'+(8+i*22)+'%;left:'+(65+i*12)+'%;animation-duration:'+(5+i*2)+'s;animation-delay:'+(i*2.5)+'s;"></div>';
-        }
-    } else if (theme === "theme-galaxy") {
-        html += '<div class="ambient-orb" style="width:220px;height:220px;top:60px;left:-40px;background:#7c3aed;"></div>';
-        html += '<div class="ambient-orb" style="width:200px;height:200px;bottom:90px;right:-30px;background:#ec4899;"></div>';
-        for (i = 0; i < 40; i++) {
-            var gs = 2 + Math.round(Math.random() * 3);
-            var gCol = (i % 3 === 0) ? "#e879f9" : ((i % 3 === 1) ? "#93c5fd" : "#ffffff");
-            html += '<div class="ambient-star" style="width:'+gs+'px;height:'+gs+'px;background:'+gCol+';box-shadow:0 0 8px '+gCol+';left:'+(Math.random()*100)+'%;top:'+(Math.random()*95)+'%;animation-duration:'+(1.5+Math.random()*2.5)+'s;animation-delay:'+(Math.random()*3)+'s;"></div>';
-        }
-        for (i = 0; i < 3; i++) {
-            html += '<div class="shooting-star" style="top:'+(10+i*25)+'%;left:'+(70+i*10)+'%;animation-duration:'+(4.5+i*1.8)+'s;animation-delay:'+(i*2)+'s;"></div>';
-        }
-    } else if (theme === "theme-rose") {
-        html += '<div class="ambient-orb" style="width:200px;height:200px;top:90px;right:-40px;background:#fb7185;"></div>';
-        for (i = 0; i < 14; i++) {
-            var rIcon = (i % 2 === 0) ? "fa-heart" : "fa-spa";
-            html += '<i class="fas '+rIcon+' ambient-float" style="left:'+(Math.random()*96)+'%;font-size:'+(14+Math.random()*10)+'px;color:#e11d48;animation-duration:'+(7+Math.random()*5)+'s;animation-delay:'+(Math.random()*4)+'s;"></i>';
-        }
-    } else if (theme === "theme-forest") {
-        for (i = 0; i < 10; i++) {
-            html += '<i class="fas fa-leaf ambient-float" style="left:'+(Math.random()*96)+'%;font-size:'+(14+Math.random()*8)+'px;color:#16a34a;animation-duration:'+(8+Math.random()*5)+'s;animation-delay:'+(Math.random()*4)+'s;"></i>';
-        }
-        for (i = 0; i < 16; i++) {
-            var ff = 5 + Math.round(Math.random() * 5);
-            html += '<div class="firefly" style="width:'+ff+'px;height:'+ff+'px;left:'+(Math.random()*95)+'%;top:'+(20+Math.random()*70)+'%;animation-duration:'+(4+Math.random()*4)+'s;animation-delay:'+(Math.random()*3)+'s;"></div>';
-        }
-    } else if (theme === "theme-sunset") {
-        html += '<div class="sunset-sun"></div>';
-        html += '<div class="ambient-orb" style="width:210px;height:210px;bottom:80px;left:-40px;background:#fb923c;"></div>';
-        for (i = 0; i < 12; i++) {
-            html += '<i class="fas fa-heart ambient-float" style="left:'+(Math.random()*96)+'%;font-size:'+(13+Math.random()*9)+'px;color:#ea580c;animation-duration:'+(7+Math.random()*5)+'s;animation-delay:'+(Math.random()*4)+'s;"></i>';
-        }
-    } else {
-        for (i = 0; i < 14; i++) {
-            html += '<i class="fas fa-heart ambient-float" style="left:'+(Math.random()*96)+'%;font-size:'+(14+Math.random()*10)+'px;color:'+config.primary+';animation-duration:'+(7+Math.random()*5)+'s;animation-delay:'+(Math.random()*4)+'s;"></i>';
-        }
-        for (i = 0; i < 12; i++) {
-            var sp = 4 + Math.round(Math.random() * 4);
-            html += '<div class="ambient-sparkle" style="width:'+sp+'px;height:'+sp+'px;background:'+config.primary+';left:'+(Math.random()*96)+'%;top:'+(Math.random()*90)+'%;animation-duration:'+(2+Math.random()*2.5)+'s;animation-delay:'+(Math.random()*3)+'s;"></div>';
-        }
-    }
-    bg.innerHTML = html;
+    var mSw = document.getElementById("accentSwatchesModal"); if (mSw) mSw.innerHTML = html;
 }
 
 function updateConnectionUI() {
@@ -856,52 +546,30 @@ function updateConnectionUI() {
 async function syncPartnerState() {
     if (!tgId) return;
     try {
-        var pr = await fetch(buildUrl("/api/get_partner"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), pd = await pr.json();
+        var pr = await apiFetch("/api/get_partner"); 
+        var pd = await pr.json();
         if (!pd.ok) return;
 
         if (pd.my_profile && pd.my_profile.name && !profileDirty) {
             var myChanged = (pd.my_profile.name !== myProfile.name) || ((pd.my_profile.pic || DEFAULT_ME_PIC) !== myProfile.pic);
             if (myChanged) {
-                myProfile.name = pd.my_profile.name;
-                myProfile.pic = pd.my_profile.pic || DEFAULT_ME_PIC;
-                sSet(myProfKey(tgId), JSON.stringify(myProfile));
-                document.getElementById("editMyName").value = myProfile.name;
-                document.getElementById("myPicPrev").src = myProfile.pic;
-                updDash();
+                myProfile.name = pd.my_profile.name; myProfile.pic = pd.my_profile.pic || DEFAULT_ME_PIC;
+                sSet(myProfKey(tgId), JSON.stringify(myProfile)); document.getElementById("editMyName").value = myProfile.name; document.getElementById("myPicPrev").src = myProfile.pic; updDash();
             }
             if (pd.my_profile.start_date && pd.my_profile.start_date !== config.date) {
-                config.date = pd.my_profile.start_date;
-                sSet("cp_conf", JSON.stringify(config));
-                document.getElementById("editDate").value = config.date;
-                updDash();
+                config.date = pd.my_profile.start_date; sSet("cp_conf", JSON.stringify(config)); document.getElementById("editDate").value = config.date; updDash();
             }
         }
-
         if (pd.partner_id && String(pd.partner_id) !== String(tgId)) {
-            var wasNew = !partnerId;
-            partnerId = String(pd.partner_id);
-            sSet(ptIdKey(tgId), partnerId);
-            var nextPtName = (pd.partner_profile && pd.partner_profile.name) ? pd.partner_profile.name : "Partner";
-            var nextPtPic  = (pd.partner_profile && pd.partner_profile.pic)  ? pd.partner_profile.pic  : DEFAULT_PT_PIC;
-            if (nextPtName !== ptProfile.name || nextPtPic !== ptProfile.pic) {
-                ptProfile.name = nextPtName;
-                ptProfile.pic = nextPtPic;
-                sSet(ptProfKey(tgId), JSON.stringify(ptProfile));
-                lastChatKey = ""; 
-            }
-            if (pd.partner_profile && pd.partner_profile.start_date && (!pd.my_profile || !pd.my_profile.start_date)) {
-                config.date = pd.partner_profile.start_date;
-                sSet("cp_conf", JSON.stringify(config));
-                document.getElementById("editDate").value = config.date;
-            }
+            var wasNew = !partnerId; partnerId = String(pd.partner_id); sSet(ptIdKey(tgId), partnerId);
+            ptProfile.name = (pd.partner_profile && pd.partner_profile.name) ? pd.partner_profile.name : "Partner";
+            ptProfile.pic = (pd.partner_profile && pd.partner_profile.pic) ? pd.partner_profile.pic : DEFAULT_PT_PIC;
+            sSet(ptProfKey(tgId), JSON.stringify(ptProfile)); lastChatKey = ""; 
             updateConnectionUI(); updDash();
             if (wasNew) { fetchChat(); fetchSongs(); fetchG(); fetchN(); }
         } else if (partnerId) {
-            partnerId = "";
-            sDel(ptIdKey(tgId)); sDel(ptProfKey(tgId));
-            ptProfile = { name:"Partner", pic:DEFAULT_PT_PIC };
-            lastChatKey = ""; lastSongsKey = "";
-            updateConnectionUI(); updDash(); 
+            partnerId = ""; sDel(ptIdKey(tgId)); sDel(ptProfKey(tgId)); ptProfile = { name:"Partner", pic:DEFAULT_PT_PIC };
+            lastChatKey = ""; lastSongsKey = ""; updateConnectionUI(); updDash(); 
             document.getElementById("chatWindow").innerHTML = '<div style="text-align:center;color:var(--text-gray);margin-top:50px;">Partner unlinked. Chat history cleared.</div>';
             fetchSongs(); fetchG(); fetchN();
         }
@@ -909,46 +577,30 @@ async function syncPartnerState() {
 }
 
 function startCloudSync() { 
-    if (!tgId) return; 
-    updateConnectionUI(); 
+    if (!tgId) return; updateConnectionUI(); 
     syncPartnerState(); fetchChat(); fetchSongs(); fetchG(); fetchN(); fetchNotis();
     if(partnerSyncTimer) clearInterval(partnerSyncTimer); partnerSyncTimer = setInterval(syncPartnerState, 3000);
     if(chatTimer) clearInterval(chatTimer); chatTimer = setInterval(fetchChat, 4000); 
     if(notiTimer) clearInterval(notiTimer); notiTimer = setInterval(fetchNotis, 7000);
 }
 function initApp() {
-    document.getElementById("editDate").value = config.date;
-    document.getElementById("editMyName").value = myProfile.name || "Me";
-    document.getElementById("myPicPrev").src = myProfile.pic || DEFAULT_ME_PIC;
-    if (galleryCache.length) renderGallery(galleryCache);
-    if (songsCache.length) renderSongs(songsCache);
+    document.getElementById("editDate").value = config.date; document.getElementById("editMyName").value = myProfile.name || "Me"; document.getElementById("myPicPrev").src = myProfile.pic || DEFAULT_ME_PIC;
     updateConnectionUI(); updDash();
     if (tgId) startCloudSync();
 }
 
 function getDaysTogether() { var start = new Date((config ? config.date : "") + "T00:00:00"); if (isNaN(start.getTime())) start = new Date(); return Math.max(0, Math.floor((new Date() - start) / 86400000)); }
-function getDetailedTogether(days) {
-    var y = Math.floor(days / 365);
-    var m = Math.floor((days % 365) / 30);
-    var d = (days % 365) % 30;
-    return y + " years " + m + " months " + d + " days";
-}
+function getDetailedTogether(days) { var y = Math.floor(days / 365); var m = Math.floor((days % 365) / 30); var d = (days % 365) % 30; return y + " years " + m + " months " + d + " days"; }
 function updDash() {
     document.getElementById("avPartner").src = ptProfile.pic; document.getElementById("txtPartner").innerText = ptProfile.name;
     document.getElementById("avMe").src = myProfile.pic; document.getElementById("txtMe").innerText = myProfile.name;
     document.getElementById("chatHeaderPic").src = ptProfile.pic; document.getElementById("chatHeaderName").innerText = ptProfile.name;
     if (partnerId) { document.getElementById("connectedPartnerPic").src = ptProfile.pic; document.getElementById("connectedPartnerDetails").innerText = ptProfile.name; }
-    
-    var days = getDaysTogether();
-    var pct = Math.min(100, Math.round(((days % 100) / 100) * 100));
-    var left = 100 - (days % 100);
-    document.getElementById("txtDaysTop").innerText = days + " Days";
-    document.getElementById("timeTogetherText").innerText = getDetailedTogether(days);
+    var days = getDaysTogether(); var pct = Math.min(100, Math.round(((days % 100) / 100) * 100)); var left = 100 - (days % 100);
+    document.getElementById("txtDaysTop").innerText = days + " Days"; document.getElementById("timeTogetherText").innerText = getDetailedTogether(days);
     document.getElementById("progressFill").style.width = pct + "%";
-    var pb = document.getElementById("progressBubble");
-    if (pb) { pb.innerText = pct + "%"; pb.style.left = Math.max(8, Math.min(92, pct)) + "%"; }
-    var ed = document.getElementById("eventDaysLeft");
-    if (ed) ed.innerText = "D-" + left;
+    var pb = document.getElementById("progressBubble"); if (pb) { pb.innerText = pct + "%"; pb.style.left = Math.max(8, Math.min(92, pct)) + "%"; }
+    var ed = document.getElementById("eventDaysLeft"); if (ed) ed.innerText = "D-" + left;
 }
 
 function compressImage(file, maxSize, cb) {
@@ -957,43 +609,25 @@ function compressImage(file, maxSize, cb) {
         var img = new Image();
         img.onload = function() {
             var c = document.createElement("canvas"), w = img.width, h = img.height;
-            if (w > h) { if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; } }
-            else { if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; } }
-            c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
-            cb(c.toDataURL("image/jpeg", 0.88)); 
+            if (w > h) { if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; } } else { if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; } }
+            c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); cb(c.toDataURL("image/jpeg", 0.88)); 
         };
-        img.onerror = function() { cb(evt.target.result); };
-        img.src = evt.target.result;
+        img.onerror = function() { cb(evt.target.result); }; img.src = evt.target.result;
     };
     r.readAsDataURL(file);
 }
-function markProfileDirty() {
-    var ch = (document.getElementById("editMyName").value.trim() !== myProfile.name) || (pendingMyPic !== null);
-    profileDirty = ch;
-    document.getElementById("unsavedProfileHint").style.display = ch ? "block" : "none";
-}
-function updateMyPicPreview(e) {
-    var f = e.target.files[0]; if (!f) return;
-    compressImage(f, 400, function(u){ pendingMyPic = u; document.getElementById("myPicPrev").src = u; markProfileDirty(); });
-    e.target.value = "";
-}
+function markProfileDirty() { var ch = (document.getElementById("editMyName").value.trim() !== myProfile.name) || (pendingMyPic !== null); profileDirty = ch; document.getElementById("unsavedProfileHint").style.display = ch ? "block" : "none"; }
+function updateMyPicPreview(e) { var f = e.target.files[0]; if (!f) return; compressImage(f, 400, function(u){ pendingMyPic = u; document.getElementById("myPicPrev").src = u; markProfileDirty(); }); e.target.value = ""; }
 async function saveMyProfile() { 
-    var n = document.getElementById("editMyName").value.trim();
-    if (!n) return showToast("Name Required", "Please enter your name.", "error");
-    myProfile.name = n;
-    if (pendingMyPic) { myProfile.pic = pendingMyPic; pendingMyPic = null; }
-    profileDirty = false;
-    sSet(myProfKey(tgId), JSON.stringify(myProfile));
-    document.getElementById("unsavedProfileHint").style.display = "none";
-    updDash(); 
-    if(tgId) fetch(buildUrl("/api/profile"), {method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({name:myProfile.name, pic:myProfile.pic, start_date:config.date})}); 
+    var n = document.getElementById("editMyName").value.trim(); if (!n) return showToast("Name Required", "Please enter your name.", "error");
+    myProfile.name = n; if (pendingMyPic) { myProfile.pic = pendingMyPic; pendingMyPic = null; }
+    profileDirty = false; sSet(myProfKey(tgId), JSON.stringify(myProfile)); document.getElementById("unsavedProfileHint").style.display = "none"; updDash(); 
+    if(tgId) { await apiFetch("/api/profile", {method:"POST", body:JSON.stringify({name:myProfile.name, pic:myProfile.pic, start_date:config.date})}); }
     showToast("Saved", "Profile updated.", "success"); 
 }
-function saveSettings() {
-    config.date = document.getElementById("editDate").value;
-    sSet("cp_conf", JSON.stringify(config));
-    updDash();
-    if (tgId) fetch(buildUrl("/api/profile"), {method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({name:myProfile.name, pic:myProfile.pic, start_date:config.date})});
+async function saveSettings() {
+    config.date = document.getElementById("editDate").value; sSet("cp_conf", JSON.stringify(config)); updDash();
+    if (tgId) { await apiFetch("/api/profile", {method:"POST", body:JSON.stringify({name:myProfile.name, pic:myProfile.pic, start_date:config.date})}); }
     showToast("Saved", "Settings & anniversary date saved!", "success");
 }
 
@@ -1001,7 +635,7 @@ async function requestOtpForId() {
     var tid = document.getElementById("otpTargetIdInput").value.trim(); if (!tid) return showToast("Missing ID", "Enter Telegram ID first.", "error");
     document.getElementById("btnSendOtp").innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
     try {
-        var r = await fetch(buildUrl("/api/request_otp"), { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ tg_id: tid }) }), d = await r.json();
+        var r = await apiFetch("/api/request_otp", { method: "POST", body: JSON.stringify({ tg_id: tid }) }); var d = await r.json();
         if(d.ok) showToast("OTP Sent", "Check your Telegram Bot chat!", "success"); else showToast("Failed", d.error || "Bot Error", "error");
     } catch (e) { showToast("Network Error", "Could not reach server.", "error"); }
     document.getElementById("btnSendOtp").innerHTML = '<i class="fas fa-paper-plane"></i> Send OTP to Telegram';
@@ -1010,35 +644,23 @@ async function verifyOTPAndLogin() {
     var tid = document.getElementById("otpTargetIdInput").value.trim(), code = document.getElementById("editCloudId").value.trim();
     if (!tid || code.length !== 5) return showToast("Invalid Input", "Enter ID and 5-digit OTP.", "error");
     try {
-        var r = await fetch(buildUrl("/api/verify_otp"), { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ tg_id: tid, otp: code }) }), d = await r.json();
+        var r = await apiFetch("/api/verify_otp", { method: "POST", body: JSON.stringify({ tg_id: tid, otp: code }) }); var d = await r.json();
         if (d.ok && d.tg_id) { tgId = String(d.tg_id); sSet("cp_tg", tgId); window.location.reload(); } else showToast("Failed", d.error || "Invalid OTP", "error");
     } catch (e) { showToast("Error", "Verification failed.", "error"); }
 }
 async function confirmUnlinkTelegram() { var ok = await askConfirm("Wipe Local Data?", "Logout from this device?", "Logout", true); if(ok) { localStorage.clear(); window.location.reload(true); } }
-
-function copyMyId() {
-    if (!tgId) return showToast("Not Connected", "Connect via OTP in Settings first.", "error");
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(tgId).then(function(){ showToast("ID Copied", "Share your App ID with your partner!", "success"); }).catch(function(){ fallbackCopy(tgId); }); } else fallbackCopy(tgId);
-}
-function fallbackCopy(txt) {
-    var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); showToast("ID Copied", "Share your App ID with your partner!", "success"); } catch (e) {} document.body.removeChild(ta);
-}
+function copyMyId() { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(tgId).then(function(){ showToast("ID Copied", "Share your App ID with your partner!", "success"); }); } }
 
 function closeAllReactions() { document.querySelectorAll('.reaction-picker').forEach(function(el){ el.classList.remove('active'); }); }
-function showReactionPicker(msgId, event) {
-    event.stopPropagation(); closeAllReactions(); playSfx();
-    var picker = document.getElementById('rp_' + msgId); if(picker) picker.classList.add('active');
-}
+function showReactionPicker(msgId, event) { event.stopPropagation(); closeAllReactions(); playSfx(); var picker = document.getElementById('rp_' + msgId); if(picker) picker.classList.add('active'); }
 async function sendReaction(msgId, reaction) {
-    closeAllReactions(); playSfx();
-    if (!tgId || !partnerId) return;
-    try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({action:"react", msg_id:msgId, reaction:reaction}) }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+    closeAllReactions(); playSfx(); if (!tgId || !partnerId) return;
+    try { var r = await apiFetch("/api/chat", { method:"POST", body:JSON.stringify({action:"react", msg_id:msgId, reaction:reaction}) }); var d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
 }
 
 async function fetchChat() {
     if (!tgId || !partnerId) return;
-    try { var r = await fetch(buildUrl("/api/chat"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); renderChat(d.messages || []); } catch (e) {}
+    try { var r = await apiFetch("/api/chat"); var d = await r.json(); renderChat(d.messages || []); } catch (e) {}
 }
 function renderChat(msgs) {
     var win = document.getElementById("chatWindow");
@@ -1048,12 +670,11 @@ function renderChat(msgs) {
     win.innerHTML = msgs.map(function(m) {
         var isMe = String(m.sender) === String(tgId), body = "";
         if (m.type === "text") body = esc(m.content);
-        else if (m.type === "image") body = '<img src="' + buildUrl("/api/media/") + encodeURIComponent(m.content) + '" class="msg-img">';
-        else if (m.type === "voice") body = '<audio class="chat-audio" controls preload="metadata" src="' + buildUrl("/api/media/") + encodeURIComponent(m.content) + '"></audio>';
+        else if (m.type === "image") body = '<img src="' + API_BASE + '/api/media/' + encodeURIComponent(m.content) + '" class="msg-img">';
+        else if (m.type === "voice") body = '<audio class="chat-audio" controls preload="metadata" src="' + API_BASE + '/api/media/' + encodeURIComponent(m.content) + '"></audio>';
         
         var reactBadge = m.reaction ? ('<div class="reaction-badge">' + m.reaction + '</div>') : '';
         var pickerHTML = '<div class="reaction-picker" id="rp_'+m.id+'"><span class="r-emoji" onclick="sendReaction(\''+m.id+'\', \'❤️\')">❤️</span><span class="r-emoji" onclick="sendReaction(\''+m.id+'\', \'👍\')">👍</span><span class="r-emoji" onclick="sendReaction(\''+m.id+'\', \'😂\')">😂</span><span class="r-emoji" onclick="sendReaction(\''+m.id+'\', \'🥺\')">🥺</span></div>';
-
         if (isMe) return '<div class="msg-row mine"><div class="msg-content-wrap"><div class="msg-bubble msg-mine click-anim" onclick="showReactionPicker(\''+m.id+'\', event)">' + body + reactBadge + pickerHTML + '<span class="msg-time">' + esc(m.date) + '</span></div></div></div>';
         return '<div class="msg-row their"><div class="msg-avatar"><img src="' + ptProfile.pic + '" onerror="this.src=DEFAULT_PT_PIC"></div><div class="msg-content-wrap"><div class="msg-bubble msg-their click-anim" onclick="showReactionPicker(\''+m.id+'\', event)">' + body + reactBadge + pickerHTML + '<span class="msg-time">' + esc(m.date) + '</span></div></div></div>';
     }).join("");
@@ -1063,51 +684,40 @@ function renderChat(msgs) {
 async function sendChatText() {
     if (!tgId || !partnerId) return showToast("Not Connected", "Connect with your partner first!", "error");
     var inp = document.getElementById("chatTextInput"), txt = inp.value.trim(); if (!txt) return; inp.value = ""; playSfx();
-    try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({sender:tgId, text:txt}) }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+    try { var r = await apiFetch("/api/chat", { method:"POST", body:JSON.stringify({sender:tgId, text:txt}) }); var d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
 }
 async function sendChatImage(e) {
     if (!tgId || !partnerId) { e.target.value = ""; return showToast("Not Connected", "Connect with your partner first!", "error"); }
-    var f = e.target.files[0]; if (!f) return; var fd = new FormData(); fd.append("media", f); fd.append("type", "image"); fd.append("sender", tgId); e.target.value = "";
-    try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+    var f = e.target.files[0]; if (!f) return; var fd = new FormData(); fd.append("media", f); fd.append("type", "image"); e.target.value = "";
+    try { var r = await apiFetch("/api/chat", { method:"POST", body:fd }); var d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
 }
 async function sendChatAudioFile(e) {
     if (!tgId || !partnerId) { e.target.value = ""; return showToast("Not Connected", "Connect with your partner first!", "error"); }
-    var f = e.target.files[0]; if (!f) return; var fd = new FormData(); fd.append("media", f); fd.append("type", "voice"); fd.append("sender", tgId); e.target.value = "";
-    try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+    var f = e.target.files[0]; if (!f) return; var fd = new FormData(); fd.append("media", f); fd.append("type", "voice"); e.target.value = "";
+    try { var r = await apiFetch("/api/chat", { method:"POST", body:fd }); var d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
 }
-
 async function toggleVoiceRecord() {
     if (!tgId || !partnerId) return showToast("Not Connected", "Connect with your partner first!", "error");
     var btn = document.getElementById("btnRecordVoice"); playSfx();
     if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); btn.classList.remove("recording"); btn.innerHTML = '<i class="fas fa-microphone"></i>'; return; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        var ok = await askConfirm("Select Audio File", "Browser MIC unavailable. Upload audio file instead?", "Select File", false);
-        if (ok) document.getElementById("chatAudioFallback").click(); return;
-    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { var ok = await askConfirm("Select Audio", "Mic unavailable. Upload file?", "Upload", false); if(ok) document.getElementById("chatAudioFallback").click(); return; }
     navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream) {
         mediaRecorder = new MediaRecorder(stream); audioChunks = []; mediaRecorder.start();
         btn.classList.add("recording"); btn.innerHTML = '<i class="fas fa-stop"></i>';
         mediaRecorder.addEventListener("dataavailable", function(ev){ if (ev.data && ev.data.size > 0) audioChunks.push(ev.data); });
         mediaRecorder.addEventListener("stop", async function() {
             stream.getTracks().forEach(function(t){ t.stop(); });
-            var blob = new Blob(audioChunks, { type:mediaRecorder.mimeType || "audio/mp4" });
-            var fd = new FormData(); fd.append("media", blob, "voice.mp4"); fd.append("type", "voice"); fd.append("sender", tgId);
-            try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+            var fd = new FormData(); fd.append("media", new Blob(audioChunks, { type:mediaRecorder.mimeType || "audio/mp4" }), "voice.mp4"); fd.append("type", "voice");
+            try { var r = await apiFetch("/api/chat", { method:"POST", body:fd }); var d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
         });
-    }).catch(async function(){
-        var ok = await askConfirm("Mic Denied", "Microphone permission blocked. Pick an audio file instead?", "Select File", false);
-        if (ok) document.getElementById("chatAudioFallback").click();
-    });
+    }).catch(async function(){ var ok = await askConfirm("Mic Denied", "Mic blocked. Upload file?", "Upload", false); if(ok) document.getElementById("chatAudioFallback").click(); });
 }
 
 async function sendPartnerRequest() {
     if (!tgId) return showToast("Login Required", "Please login with OTP in Settings first.", "error");
-    var pId = document.getElementById("partnerIdInput").value.trim();
-    if (!pId) return showToast("Missing ID", "Please enter Partner's App ID.", "error");
-    if (pId === tgId) return showToast("Invalid ID", "You cannot connect to yourself.", "error");
+    var pId = document.getElementById("partnerIdInput").value.trim(); if (!pId) return showToast("Missing ID", "Please enter Partner's App ID.", "error");
     try {
-        var r = await fetch(buildUrl("/api/send_request"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({partner_id:pId, my_name:myProfile.name}) });
-        var d = await r.json();
+        var r = await apiFetch("/api/send_request", { method:"POST", body:JSON.stringify({partner_id:pId, my_name:myProfile.name}) }); var d = await r.json();
         if (d.ok) { document.getElementById("partnerIdInput").value = ""; showToast("Request Sent ❤️", "Waiting for your partner to accept!", "success"); }
         else showToast("Request Failed", d.error || "Could not send request.", "error");
     } catch (e) { showToast("Network Error", "Please try again.", "error"); }
@@ -1116,22 +726,18 @@ async function confirmUnlinkPartner() {
     var ok = await askConfirm("Unlink Partner?", "Chat history will be auto-deleted. Your Gallery, Music & Profile stay saved on your ID.", "Unlink", true);
     if (!ok) return;
     try {
-        var r = await fetch(buildUrl("/api/unlink_partner"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} });
-        var d = await r.json();
+        var r = await apiFetch("/api/unlink_partner", { method:"POST" }); var d = await r.json();
         if (d.ok) {
-            partnerId = ""; sDel(ptIdKey(tgId)); sDel(ptProfKey(tgId));
-            ptProfile = { name:"Partner", pic:DEFAULT_PT_PIC };
-            lastChatKey = ""; lastSongsKey = "";
+            partnerId = ""; sDel(ptIdKey(tgId)); sDel(ptProfKey(tgId)); ptProfile = { name:"Partner", pic:DEFAULT_PT_PIC }; lastChatKey = ""; lastSongsKey = "";
             document.getElementById("chatWindow").innerHTML = '<div style="text-align:center;color:var(--text-gray);margin-top:50px;">Not connected yet...</div>';
-            updateConnectionUI(); updDash(); fetchSongs(); fetchG(); fetchN();
-            showToast("Partner Unlinked", "Chat cleared. Your personal items remain saved.", "theme");
+            updateConnectionUI(); updDash(); fetchSongs(); fetchG(); fetchN(); showToast("Partner Unlinked", "Chat cleared. Your personal items remain saved.", "theme");
         }
     } catch (e) { showToast("Error", "Could not unlink right now.", "error"); }
 }
 async function fetchNotis() {
     if (!tgId) return;
     try {
-        var r = await fetch(buildUrl("/api/get_notifications"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
+        var r = await apiFetch("/api/get_notifications"); var d = await r.json();
         var notis = d.notifications || []; notiCache = notis;
         var badge = document.getElementById("notiBadge");
         if (notis.length) {
@@ -1144,544 +750,98 @@ async function fetchNotis() {
         } else { badge.style.display = "none"; document.getElementById("notiList").innerHTML = '<p style="font-size:13px;color:var(--text-gray);text-align:center;padding:16px 0;">No new notifications</p>'; }
     } catch(e){}
 }
-async function dismissNoti(nid) { try { await fetch(buildUrl("/api/dismiss_notification"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({noti_id:nid}) }); fetchNotis(); } catch (e) {} }
-async function rejectPartner(nid) { try { await fetch(buildUrl("/api/reject_request"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({noti_id:nid}) }); fetchNotis(); showToast("Request Declined", "Connection request removed.", "theme"); } catch (e) {} }
+async function dismissNoti(nid) { try { await apiFetch("/api/dismiss_notification", { method:"POST", body:JSON.stringify({noti_id:nid}) }); fetchNotis(); } catch (e) {} }
+async function rejectPartner(nid) { try { await apiFetch("/api/reject_request", { method:"POST", body:JSON.stringify({noti_id:nid}) }); fetchNotis(); showToast("Request Declined", "Connection request removed.", "theme"); } catch (e) {} }
 async function acceptPartner(nid) {
     var item = notiCache.find(function(x){ return String(x.id) === String(nid); }); if (!item) return;
     try {
-        var r = await fetch(buildUrl("/api/accept_request"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({noti_id:item.id, partner_id:item.from_id}) });
-        var d = await r.json(); if (!d.ok) return showToast("Error", "Could not accept request.", "error");
+        var r = await apiFetch("/api/accept_request", { method:"POST", body:JSON.stringify({noti_id:item.id, partner_id:item.from_id}) }); var d = await r.json();
+        if (!d.ok) return showToast("Error", "Could not accept request.", "error");
         partnerId = String(item.from_id); sSet(ptIdKey(tgId), partnerId);
-        ptProfile = { name: item.from_name || "Partner", pic: DEFAULT_PT_PIC };
-        sSet(ptProfKey(tgId), JSON.stringify(ptProfile));
-        lastSongsKey = "";
-        closeModal("notiModal"); updateConnectionUI(); updDash();
-        syncPartnerState(); fetchChat(); fetchSongs(); fetchG(); fetchN();
-        showToast("Connected! 🎉", "You are now connected.", "success");
+        ptProfile = { name: item.from_name || "Partner", pic: DEFAULT_PT_PIC }; sSet(ptProfKey(tgId), JSON.stringify(ptProfile)); lastSongsKey = "";
+        closeModal("notiModal"); updateConnectionUI(); updDash(); syncPartnerState(); fetchChat(); fetchSongs(); fetchG(); fetchN(); showToast("Connected! 🎉", "You are now connected.", "success");
     } catch (e) {}
 }
 
-function onSongFilePicked(e) { var f = e.target.files[0]; document.getElementById("songFileLabel").innerText = f ? ("Selected: " + f.name) : "Tap to select audio file (MP3, M4A, WAV)"; }
+function onSongFilePicked(e) { var f = e.target.files[0]; document.getElementById("songFileLabel").innerText = f ? ("Selected: " + f.name) : "Tap to select audio file"; }
 async function uploadSong() {
     if (!tgId) return showToast("Login Required", "Connect with OTP in Settings first.", "error");
     var tInp = document.getElementById("songTitleInput"), fInp = document.getElementById("songFileInput");
     var title = tInp.value.trim(), file = fInp.files[0];
-    if (!title) return showToast("Title Required", "Please enter a title for your song!", "error");
-    if (!file) return showToast("Audio Required", "Please select an audio file.", "error");
+    if (!title || !file) return showToast("Error", "Please enter title and select file.", "error");
     var btn = document.getElementById("btnUploadSong"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
     var fd = new FormData(); fd.append("title", title); fd.append("added_by_name", myProfile.name || "Me"); fd.append("song", file);
     try {
-        var r = await fetch(buildUrl("/api/songs"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
-        if (d.ok) {
-            tInp.value = ""; fInp.value = "";
-            document.getElementById("songFileLabel").innerText = "Tap to select audio file (MP3, M4A, WAV)";
-            lastSongsKey = "";
-            renderSongs(d.songs || []);
-            showToast("Song Added 🎵", '"' + title + '" is now saved!', "success");
-        } else showToast("Upload Failed", d.error || "Could not upload song.", "error");
-    } catch (e) { showToast("Upload Error", "File may be too large (Max 50MB).", "error"); }
+        var r = await apiFetch("/api/songs", { method:"POST", body:fd }); var d = await r.json();
+        if (d.ok) { tInp.value = ""; fInp.value = ""; document.getElementById("songFileLabel").innerText = "Tap to select audio file"; lastSongsKey = ""; renderSongs(d.songs || []); showToast("Song Added 🎵", '"' + title + '" is now saved!', "success"); }
+        else showToast("Upload Failed", d.error || "Could not upload song.", "error");
+    } catch (e) { showToast("Upload Error", "File may be too large.", "error"); }
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-plus-circle"></i> Upload & Share';
 }
-async function fetchSongs() {
-    if (!tgId) return;
-    try { var r = await fetch(buildUrl("/api/songs"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); if (d.ok) renderSongs(d.songs || []); } catch (e) {}
-}
+async function fetchSongs() { if (!tgId) return; try { var r = await apiFetch("/api/songs"); var d = await r.json(); if (d.ok) renderSongs(d.songs || []); } catch (e) {} }
 function renderSongs(songs) {
-    songsCache = songs || [];
-    sSet(songCacheKey(tgId), JSON.stringify(songsCache));
-    refreshVdMusicSelect();
-    var cnt = songsCache.length;
-    document.getElementById("songCountBadge").innerText = cnt + " / 3 Songs";
-    document.getElementById("homeMusicSub").innerText = cnt > 0 ? (cnt + "/3 Songs • " + songsCache[0].title) : "Tap to add & listen together (0/3)";
-    document.getElementById("songUploadCard").style.display = cnt >= 3 ? "none" : "block";
-    var key = songsCache.map(function(s){ return s.id + "_" + s.title; }).join("|") || "empty";
-    if (key === lastSongsKey) return; lastSongsKey = key;
+    songsCache = songs || []; sSet(songCacheKey(tgId), JSON.stringify(songsCache));
+    var cnt = songsCache.length; document.getElementById("songCountBadge").innerText = cnt + " / 3 Songs";
+    var key = songsCache.map(function(s){ return s.id + "_" + s.title; }).join("|") || "empty"; if (key === lastSongsKey) return; lastSongsKey = key;
     var c = document.getElementById("songsList");
-    if (!cnt) { c.innerHTML = '<div class="action-card" style="text-align:center;color:var(--text-gray);font-size:13.5px;">No shared songs yet. Add up to 3 favorite songs to listen together! 🎶</div>'; return; }
+    if (!cnt) { c.innerHTML = '<div class="action-card" style="text-align:center;color:var(--text-gray);font-size:13.5px;">No shared songs yet.</div>'; return; }
     c.innerHTML = songsCache.map(function(s) {
-        return '<div class="song-card" id="songCard_' + esc(s.id) + '"><div class="song-top"><button class="song-play-btn click-anim" id="playBtn_' + esc(s.id) + '" onclick="toggleSongPlay(\'' + esc(s.id) + '\')"><i class="fas fa-play"></i></button><div class="song-meta"><div class="song-title">' + esc(s.title) + '</div><div class="song-sub">Added by ' + esc(s.added_by_name || "Partner") + ' • ' + esc(s.date || "") + '</div></div><button class="song-del-btn click-anim" onclick="deleteSong(\'' + esc(s.id) + '\')"><i class="fas fa-trash"></i></button></div><audio id="audio_' + esc(s.id) + '" class="song-audio" controls preload="metadata" src="' + buildUrl("/api/media/") + encodeURIComponent(s.file_id) + '" onplay="onAudioState(\'' + esc(s.id) + '\',true)" onpause="onAudioState(\'' + esc(s.id) + '\',false)" onended="onAudioState(\'' + esc(s.id) + '\',false)"></audio></div>';
+        return '<div class="song-card" id="songCard_' + esc(s.id) + '"><div class="song-top"><button class="song-play-btn click-anim" id="playBtn_' + esc(s.id) + '" onclick="toggleSongPlay(\'' + esc(s.id) + '\')"><i class="fas fa-play"></i></button><div class="song-meta"><div class="song-title">' + esc(s.title) + '</div><div class="song-sub">Added by ' + esc(s.added_by_name || "Partner") + ' • ' + esc(s.date || "") + '</div></div><button class="song-del-btn click-anim" onclick="deleteSong(\'' + esc(s.id) + '\')"><i class="fas fa-trash"></i></button></div><audio id="audio_' + esc(s.id) + '" class="song-audio" controls preload="metadata" src="' + API_BASE + '/api/media/' + encodeURIComponent(s.file_id) + '" onplay="onAudioState(\'' + esc(s.id) + '\',true)" onpause="onAudioState(\'' + esc(s.id) + '\',false)" onended="onAudioState(\'' + esc(s.id) + '\',false)"></audio></div>';
     }).join("");
 }
 function toggleSongPlay(id) { var a = document.getElementById("audio_" + id); if (!a) return; if (a.paused) a.play().catch(function(){ showToast("Playback", "Tap the audio play button.", "theme"); }); else a.pause(); }
-function onAudioState(id, playing) { if (playing) document.querySelectorAll(".song-audio").forEach(function(a){ if (a.id !== "audio_" + id && !a.paused) a.pause(); }); var card = document.getElementById("songCard_" + id), btn = document.getElementById("playBtn_" + id); if (card) card.classList.toggle("playing", playing); if (btn) btn.innerHTML = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>'; }
+function onAudioState(id, playing) { if (playing) document.querySelectorAll(".song-audio").forEach(function(a){ if (a.id !== "audio_" + id && !a.paused) a.pause(); }); var card = document.getElementById("songCard_" + id), btn = document.getElementById("playBtn_" + id); if (btn) btn.innerHTML = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>'; }
 async function deleteSong(id) {
     var s = songsCache.find(function(x){ return String(x.id) === String(id); }), title = s ? s.title : "this song";
     var ok = await askConfirm("Delete Song?", 'Remove "' + title + '" from your shared playlist?', "Delete", true); if (!ok) return;
-    try {
-        var r = await fetch(buildUrl("/api/delete_song/") + encodeURIComponent(id), { method:"POST", headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
-        if (d.ok) { lastSongsKey = ""; renderSongs(d.songs || []); showToast("Song Deleted", '"' + title + '" removed.', "theme"); }
-    } catch (e) {}
+    try { var r = await apiFetch("/api/delete_song/" + encodeURIComponent(id), { method:"POST" }); var d = await r.json(); if (d.ok) { lastSongsKey = ""; renderSongs(d.songs || []); showToast("Song Deleted", '"' + title + '" removed.', "theme"); } } catch (e) {}
 }
 
 async function uploadPhoto(e) {
     if (!tgId) { e.target.value = ""; return showToast("Login Required", "Connect with OTP in Settings first.", "error"); }
     var f = e.target.files[0]; if (!f) return;
-    var btn = document.getElementById("btnUploadGallery");
-    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; }
-    var fd = new FormData(); fd.append("photo", f); fd.append("caption", "Shared Space"); e.target.value = "";
+    var btn = document.getElementById("btnUploadGallery"); if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; }
+    var fd = new FormData(); fd.append("photo", f); e.target.value = "";
     try {
-        var r = await fetch(buildUrl("/api/upload_photo"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
-        if (d.ok) {
-            if (d.memories) renderGallery(d.memories);
-            else fetchG();
-            showToast("Photo Uploaded ❤️", "Saved to your shared gallery!", "success");
-        } else showToast("Upload Failed", d.error || "Could not upload photo.", "error");
+        var r = await apiFetch("/api/upload_photo", { method:"POST", body:fd }); var d = await r.json();
+        if (d.ok) { if (d.memories) renderGallery(d.memories); else fetchG(); showToast("Photo Uploaded ❤️", "Saved to your shared gallery!", "success"); }
+        else showToast("Upload Failed", d.error || "Could not upload photo.", "error");
     } catch (err) { showToast("Upload Error", "Please try a smaller image.", "error"); }
     if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-plus"></i> Add'; }
 }
 function renderGallery(list) {
-    galleryCache = list || [];
-    sSet(galCacheKey(tgId), JSON.stringify(galleryCache));
+    galleryCache = list || []; sSet(galCacheKey(tgId), JSON.stringify(galleryCache));
     document.getElementById("galleryList").innerHTML = galleryCache.length ? galleryCache.map(function(m){
-        return '<div class="gal-card click-anim" onclick="delPhoto(\'' + esc(m.id) + '\')"><img src="' + buildUrl("/api/media/") + encodeURIComponent(m.file_id) + '" class="gal-img" alt="Memory"><div class="gal-date">' + esc(m.date || "") + '</div></div>';
+        return '<div class="gal-card click-anim" onclick="delPhoto(\'' + esc(m.id) + '\')"><img src="' + API_BASE + '/api/media/' + encodeURIComponent(m.file_id) + '" class="gal-img" alt="Memory"><div class="gal-date">' + esc(m.date || "") + '</div></div>';
     }).join("") : '<p style="grid-column:span 2;text-align:center;color:var(--text-gray);font-size:13px;padding:30px 0;">No photos yet. Tap + Add to upload.</p>';
 }
-async function fetchG() {
-    if (!tgId) return;
-    try {
-        var r = await fetch(buildUrl("/api/memories"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
-        if (d.ok) renderGallery(d.memories || []);
-    } catch (e) {}
-}
+async function fetchG() { if (!tgId) return; try { var r = await apiFetch("/api/memories"); var d = await r.json(); if (d.ok) renderGallery(d.memories || []); } catch (e) {} }
 async function delPhoto(id) {
     var ok = await askConfirm("Delete Photo?", "Remove this photo from gallery?", "Delete", true); if (!ok) return;
-    try {
-        var r = await fetch(buildUrl("/api/delete_memory/") + encodeURIComponent(id), { method:"POST", headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
-        if (d.memories) renderGallery(d.memories); else fetchG();
-        showToast("Photo Removed", "Deleted from gallery.", "theme");
-    } catch (e) {}
+    try { var r = await apiFetch("/api/delete_memory/" + encodeURIComponent(id), { method:"POST" }); var d = await r.json(); if (d.memories) renderGallery(d.memories); else fetchG(); showToast("Photo Removed", "Deleted from gallery.", "theme"); } catch (e) {}
 }
 
 async function submitNote() {
     if (!tgId) return showToast("Login Required", "Connect with OTP in Settings first.", "error");
     var t = document.getElementById("noteTitle").value.trim() || "Love Note", b = document.getElementById("noteBody").value.trim();
     if (!b) return showToast("Empty Card", "Please write a message first.", "error");
-    try {
-        var r = await fetch(buildUrl("/api/notes"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({title:t, text:b}) }), d = await r.json();
-        if (d.ok) { document.getElementById("noteTitle").value = ""; document.getElementById("noteBody").value = ""; fetchN(); showToast("Love Card Saved ❤️", "Shared with your partner!", "success"); }
-    } catch (e) {}
+    try { var r = await apiFetch("/api/notes", { method:"POST", body:JSON.stringify({title:t, text:b}) }); var d = await r.json(); if (d.ok) { document.getElementById("noteTitle").value = ""; document.getElementById("noteBody").value = ""; fetchN(); showToast("Love Card Saved ❤️", "Shared with your partner!", "success"); } } catch (e) {}
 }
 async function fetchN() {
     if (!tgId) return;
     try {
-        var r = await fetch(buildUrl("/api/notes"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(), list = d.notes || [];
+        var r = await apiFetch("/api/notes"); var d = await r.json(); var list = d.notes || [];
         document.getElementById("notesList").innerHTML = list.length ? list.map(function(n){ return '<div style="background:var(--card-bg);padding:16px;border-radius:18px;border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div style="flex:1;min-width:0;"><h3 style="font-size:15.5px;font-weight:800;">' + esc(n.title) + '</h3><p style="margin:7px 0;color:var(--text-gray);font-size:13.5px;white-space:pre-wrap;line-height:1.45;">' + esc(n.text) + '</p><small style="color:var(--primary);font-weight:700;">' + esc(n.date) + '</small></div><button class="song-del-btn click-anim" onclick="delNote(\'' + esc(n.id) + '\')"><i class="fas fa-trash"></i></button></div>'; }).join("") : '<p style="text-align:center;color:var(--text-gray);font-size:13px;padding:20px 0;">No love cards yet.</p>';
     } catch (e) {}
 }
-async function delNote(id) { var ok = await askConfirm("Delete Love Card?", "Remove this card permanently?", "Delete", true); if (!ok) return; try { await fetch(buildUrl("/api/delete_note/") + encodeURIComponent(id), { method:"POST", headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }); fetchN(); showToast("Card Deleted", "Love card removed.", "theme"); } catch (e) {} }
+async function delNote(id) { var ok = await askConfirm("Delete Love Card?", "Remove this card permanently?", "Delete", true); if (!ok) return; try { await apiFetch("/api/delete_note/" + encodeURIComponent(id), { method:"POST" }); fetchN(); showToast("Card Deleted", "Love card removed.", "theme"); } catch (e) {} }
 
-function loadImgAsync(src) {
-    return new Promise(function(resolve) {
-        var img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = function() { resolve(img); };
-        img.onerror = function() { resolve(null); };
-        img.src = src;
-    });
-}
-function drawCover(ctx, img, x, y, w, h, zoom, panX, panY) {
-    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-    if (!iw || !ih) return;
-    var scale = Math.max(w / iw, h / ih) * (zoom || 1);
-    var dw = iw * scale, dh = ih * scale;
-    ctx.drawImage(img, x + (w - dw) / 2 + (panX || 0), y + (h - dh) / 2 + (panY || 0), dw, dh);
-}
-function drawRoundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y, x + r, y);
-    ctx.closePath();
-}
-function updateVdStripUI() {
-    var strip = document.getElementById("vdPhotoStrip");
-    var cntEl = document.getElementById("vdPhotoCount");
-    if (cntEl) cntEl.innerText = vdPhotos.length;
-    if (!vdPhotos.length) {
-        strip.innerHTML = "";
-        strip.style.display = "none";
-        return;
-    }
-    strip.innerHTML = vdPhotos.map(function(src, i) {
-        return '<div class="vd-thumb"><img src="' + src + '"><button type="button" class="vd-thumb-del click-anim" onclick="removeVdPhoto(' + i + ')"><i class="fas fa-times"></i></button></div>';
-    }).join("");
-    strip.style.display = "flex";
-}
-function refreshVdMusicSelect() {
-    var sel = document.getElementById("vdMusicSelect"); if (!sel) return;
-    var cur = sel.value;
-    var html = '<option value="">No Music (Silent)</option><option value="__local__">Pick Audio File from Phone...</option>';
-    songsCache.forEach(function(s) { html += '<option value="' + buildUrl("/api/media/") + encodeURIComponent(s.file_id) + '">🎵 ' + esc(s.title) + '</option>'; });
-    sel.innerHTML = html;
-    if (cur) sel.value = cur;
-    onVdMusicSelectChange();
-}
-function onVdMusicSelectChange() { document.getElementById("vdLocalAudioWrap").style.display = (document.getElementById("vdMusicSelect").value === "__local__") ? "block" : "none"; }
-function onVdLocalAudioPicked(e) { var f = e.target.files[0]; if (!f) return; vdLocalAudioFile = f; document.getElementById("vdLocalAudioLabel").innerText = "Selected: " + f.name; }
-function onVdPhotosPicked(e) {
-    var files = Array.prototype.slice.call(e.target.files || []);
-    if (!files.length) return;
-    var remaining = 12 - vdPhotos.length;
-    if (remaining <= 0) { e.target.value = ""; return showToast("Limit Reached", "Maximum 12 photos allowed.", "theme"); }
-    files.slice(0, remaining).forEach(function(f) {
-        compressImage(f, 900, function(u) {
-            if (vdPhotos.length < 12) {
-                vdPhotos.push(u);
-                updateVdStripUI();
-            }
-        });
-    });
-    e.target.value = "";
-}
-function removeVdPhoto(idx) {
-    vdPhotos.splice(idx, 1);
-    updateVdStripUI();
-}
-async function loadGalleryIntoVideo() {
-    if (!tgId) return showToast("Login Required", "Connect with OTP in Settings first.", "error");
-    try {
-        var r = await fetch(buildUrl("/api/memories"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(), list = d.memories || [];
-        if (!list.length) return showToast("Empty Gallery", "Upload photos to Shared Gallery first.", "theme");
-        var added = 0;
-        list.forEach(function(m) {
-            var url = buildUrl("/api/media/") + encodeURIComponent(m.file_id);
-            if (vdPhotos.length < 12 && vdPhotos.indexOf(url) === -1) {
-                vdPhotos.push(url);
-                added++;
-            }
-        });
-        updateVdStripUI();
-        showToast("Gallery Loaded", added > 0 ? ("Added " + added + " photo(s) from gallery! (" + vdPhotos.length + "/12)") : "Gallery photos already added.", "success");
-    } catch (e) { showToast("Error", "Could not load gallery.", "error"); }
-}
-
-function getSupportedVideoMime() {
-    if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) return "";
-    var candidates = [
-        "video/webm;codecs=vp9,opus",
-        "video/webm;codecs=vp8,opus",
-        "video/webm;codecs=vp9",
-        "video/webm;codecs=vp8",
-        "video/webm",
-        "video/mp4"
-    ];
-    for (var i = 0; i < candidates.length; i++) {
-        try { if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i]; } catch (e) {}
-    }
-    return "";
-}
-
-async function generateMemoryVideo() {
-    if (!vdPhotos.length) return showToast("Photos Required", "Please add 1 to 12 photos first!", "error");
-    var canvas = document.getElementById("vdCanvas");
-    if (!canvas || !canvas.captureStream) return showToast("Unsupported Browser", "Please open in Chrome to generate video.", "error");
-
-    var btn = document.getElementById("btnGenVideo");
-    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading Photos...';
-    document.getElementById("vdProgressWrap").style.display = "block";
-    document.getElementById("vdResultCard").style.display = "none";
-
-    var loadedPhotos = [];
-    for (var i = 0; i < vdPhotos.length; i++) {
-        var im = await loadImgAsync(vdPhotos[i]);
-        if (im) loadedPhotos.push(im);
-    }
-    if (!loadedPhotos.length) {
-        btn.disabled = false; btn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Generate Cinematic Video';
-        return showToast("Load Failed", "Could not load selected photos.", "error");
-    }
-
-    var targetSec = Math.min(40, Math.max(10, parseInt(document.getElementById("vdDurationSelect").value || "40", 10)));
-    var introMs = 3000;
-    var outroMs = 2800;
-    var slidesTotalMs = Math.max(loadedPhotos.length * 2200, (targetSec * 1000) - introMs - outroMs);
-    if (introMs + slidesTotalMs + outroMs > 40000) {
-        slidesTotalMs = 40000 - introMs - outroMs;
-    }
-    var perSlideMs = slidesTotalMs / loadedPhotos.length;
-    var totalMs = introMs + slidesTotalMs + outroMs;
-
-    var W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d");
-    var videoStream = canvas.captureStream(25);
-    var combinedTracks = videoStream.getVideoTracks().slice();
-
-    var audioEl = null, audioCtx = null;
-    var musicSel = document.getElementById("vdMusicSelect").value;
-    var audioSrc = "";
-    if (musicSel === "__local__" && vdLocalAudioFile) {
-        audioSrc = URL.createObjectURL(vdLocalAudioFile);
-    } else if (musicSel && musicSel !== "__local__") {
-        audioSrc = musicSel;
-    }
-
-    if (audioSrc) {
-        try {
-            audioEl = new Audio();
-            audioEl.crossOrigin = "anonymous";
-            audioEl.src = audioSrc;
-            audioEl.loop = true;
-            await audioEl.play();
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            var srcNode = audioCtx.createMediaElementSource(audioEl);
-            var destNode = audioCtx.createMediaStreamDestination();
-            srcNode.connect(destNode);
-            srcNode.connect(audioCtx.destination);
-            destNode.stream.getAudioTracks().forEach(function(at){ combinedTracks.push(at); });
-        } catch (audioErr) {
-            if (audioEl) { try { audioEl.pause(); } catch(e){} audioEl = null; }
-        }
-    }
-
-    var combinedStream = new MediaStream(combinedTracks);
-    var mime = getSupportedVideoMime();
-    var recorder;
-    try {
-        recorder = mime ? new MediaRecorder(combinedStream, { mimeType: mime }) : new MediaRecorder(combinedStream);
-    } catch (recErr) {
-        recorder = new MediaRecorder(videoStream);
-    }
-
-    var recChunks = [];
-    recorder.ondataavailable = function(ev) { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
-    recorder.onstop = function() {
-        combinedTracks.forEach(function(t){ try { t.stop(); } catch(e){} });
-        if (audioEl) { try { audioEl.pause(); } catch(e){} }
-        if (audioCtx) { try { audioCtx.close(); } catch(e){} }
-        var outType = (mime && mime.indexOf("mp4") !== -1) ? "video/mp4" : "video/webm";
-        lastGeneratedVideoExt = outType === "video/mp4" ? "mp4" : "webm";
-        lastGeneratedVideoBlob = new Blob(recChunks, { type: outType });
-        var url = URL.createObjectURL(lastGeneratedVideoBlob);
-        document.getElementById("vdResultPlayer").src = url;
-        var dl = document.getElementById("btnDownloadVd");
-        dl.href = url;
-        dl.download = "couple_memory." + lastGeneratedVideoExt;
-        document.getElementById("vdResultCard").style.display = "block";
-        document.getElementById("vdProgressBar").style.width = "100%";
-        document.getElementById("vdProgressText").innerText = "Completed! 100% (" + Math.round(totalMs / 1000) + "s)";
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Generate Cinematic Video';
-        showToast("Video Ready! 🎬", Math.round(totalMs / 1000) + "s cinematic video generated!", "success");
-    };
-
-    var vdTitle = document.getElementById("vdTitleInput").value.trim() || "Our Love Story ❤️";
-    var coupleLine = (ptProfile.name || "Partner") + " ❤️ " + (myProfile.name || "Me");
-    var daysLine = getDaysTogether() + " Days Together";
-    var primaryCol = config.primary || "#ff4d85";
-
-    var particles = [];
-    for (var p = 0; p < 22; p++) {
-        particles.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            r: 8 + Math.random() * 14,
-            speed: 35 + Math.random() * 55,
-            phase: Math.random() * Math.PI * 2
-        });
-    }
-
-    function drawParticles(tSec, alpha) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "20px sans-serif";
-        for (var j = 0; j < particles.length; j++) {
-            var pt = particles[j];
-            var py = (H - ((pt.y + tSec * pt.speed) % (H + 60)));
-            var px = pt.x + Math.sin(tSec * 1.5 + pt.phase) * 18;
-            ctx.font = Math.round(pt.r) + "px sans-serif";
-            ctx.fillText("♥", px, py);
-        }
-        ctx.restore();
-    }
-
-    function drawSlidePhoto(img, idx, progress) {
-        ctx.save();
-        ctx.filter = "blur(22px) brightness(0.55)";
-        drawCover(ctx, img, -20, -20, W + 40, H + 40, 1.15);
-        ctx.restore();
-
-        var grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, "rgba(0,0,0,0.35)");
-        grad.addColorStop(0.5, "rgba(0,0,0,0.08)");
-        grad.addColorStop(1, "rgba(0,0,0,0.65)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
-
-        var mode = idx % 4;
-        var zoom = 1.0 + progress * 0.14;
-        var panX = 0, panY = 0;
-        if (mode === 1) { zoom = 1.14 - progress * 0.12; }
-        else if (mode === 2) { zoom = 1.08; panX = (progress - 0.5) * 32; }
-        else if (mode === 3) { zoom = 1.08; panY = (progress - 0.5) * 32; }
-
-        var cardX = 34, cardY = 125, cardW = W - 68, cardH = H - 285;
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.55)";
-        ctx.shadowBlur = 28;
-        ctx.shadowOffsetY = 12;
-        drawRoundRect(ctx, cardX - 6, cardY - 6, cardW + 12, cardH + 68, 26);
-        ctx.fillStyle = "rgba(255,255,255,0.94)";
-        ctx.fill();
-        ctx.restore();
-
-        ctx.save();
-        drawRoundRect(ctx, cardX, cardY, cardW, cardH, 20);
-        ctx.clip();
-        drawCover(ctx, img, cardX, cardY, cardW, cardH, zoom, panX, panY);
-        ctx.restore();
-
-        ctx.fillStyle = "#232b38";
-        ctx.font = "bold 20px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(coupleLine, W / 2, cardY + cardH + 38);
-
-        ctx.save();
-        drawRoundRect(ctx, W / 2 - 75, 48, 150, 36, 18);
-        ctx.fillStyle = primaryCol;
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 16px sans-serif";
-        ctx.fillText("Memory " + (idx + 1) + " / " + loadedPhotos.length, W / 2, 72);
-        ctx.restore();
-    }
-
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Rendering Video...';
-    var startTime = performance.now();
-    recorder.start(250);
-
-    function drawFrame(now) {
-        var elapsed = now - startTime;
-        var tSec = elapsed / 1000;
-        var pct = Math.min(99, Math.round((elapsed / totalMs) * 100));
-        document.getElementById("vdProgressBar").style.width = pct + "%";
-        document.getElementById("vdProgressText").innerText = "Rendering Cinematic Edit... " + pct + "%";
-
-        ctx.clearRect(0, 0, W, H);
-
-        if (elapsed < introMs) {
-            var pIn = elapsed / introMs;
-            var bgGrad = ctx.createLinearGradient(0, 0, W, H);
-            bgGrad.addColorStop(0, primaryCol);
-            bgGrad.addColorStop(1, "#1e1742");
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, W, H);
-            drawParticles(tSec, 0.35);
-
-            var alpha = pIn < 0.2 ? (pIn / 0.2) : (pIn > 0.85 ? ((1 - pIn) / 0.15) : 1);
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-            ctx.textAlign = "center";
-
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 54px sans-serif";
-            ctx.fillText("❤️", W / 2, H * 0.35);
-
-            ctx.font = "bold 32px sans-serif";
-            ctx.fillText(vdTitle.slice(0, 26), W / 2, H * 0.44);
-
-            ctx.font = "bold 24px sans-serif";
-            ctx.fillStyle = "rgba(255,255,255,0.92)";
-            ctx.fillText(coupleLine, W / 2, H * 0.52);
-
-            drawRoundRect(ctx, W / 2 - 125, H * 0.56, 250, 44, 22);
-            ctx.fillStyle = "rgba(255,255,255,0.22)";
-            ctx.fill();
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 18px sans-serif";
-            ctx.fillText(daysLine, W / 2, H * 0.56 + 29);
-            ctx.restore();
-
-        } else if (elapsed < introMs + slidesTotalMs) {
-            var slideElapsed = elapsed - introMs;
-            var rawIdx = Math.floor(slideElapsed / perSlideMs);
-            var idx = Math.min(loadedPhotos.length - 1, Math.max(0, rawIdx));
-            var localMs = slideElapsed - idx * perSlideMs;
-            var progress = Math.min(1, Math.max(0, localMs / perSlideMs));
-
-            drawSlidePhoto(loadedPhotos[idx], idx, progress);
-
-            var fadeWindow = Math.min(650, perSlideMs * 0.25);
-            if (localMs > perSlideMs - fadeWindow && idx + 1 < loadedPhotos.length) {
-                var fadeAlpha = (localMs - (perSlideMs - fadeWindow)) / fadeWindow;
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, Math.min(1, fadeAlpha));
-                drawSlidePhoto(loadedPhotos[idx + 1], idx + 1, 0);
-                ctx.restore();
-            }
-            drawParticles(tSec, 0.28);
-
-        } else {
-            var outElapsed = elapsed - (introMs + slidesTotalMs);
-            var pOut = Math.min(1, outElapsed / outroMs);
-            var outGrad = ctx.createLinearGradient(0, 0, W, H);
-            outGrad.addColorStop(0, "#130f2b");
-            outGrad.addColorStop(1, primaryCol);
-            ctx.fillStyle = outGrad;
-            ctx.fillRect(0, 0, W, H);
-            drawParticles(tSec, 0.4);
-
-            ctx.save();
-            ctx.globalAlpha = pOut < 0.2 ? (pOut / 0.2) : 1;
-            ctx.textAlign = "center";
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 56px sans-serif";
-            ctx.fillText("💖", W / 2, H * 0.38);
-
-            ctx.font = "bold 30px sans-serif";
-            ctx.fillText("Forever & Always", W / 2, H * 0.47);
-
-            ctx.font = "bold 22px sans-serif";
-            ctx.fillStyle = "rgba(255,255,255,0.9)";
-            ctx.fillText(coupleLine, W / 2, H * 0.54);
-
-            ctx.font = "16px sans-serif";
-            ctx.fillStyle = "rgba(255,255,255,0.75)";
-            ctx.fillText("Since " + (config.date || ""), W / 2, H * 0.60);
-            ctx.restore();
-        }
-
-        if (elapsed < totalMs) {
-            requestAnimationFrame(drawFrame);
-        } else {
-            recorder.stop();
-        }
-    }
-    requestAnimationFrame(drawFrame);
-}
-
-async function sendVideoToTelegram() {
-    if (!lastGeneratedVideoBlob) return showToast("No Video", "Generate a video first.", "error");
-    if (!tgId) return showToast("Login Required", "Connect with OTP in Settings first.", "error");
-    var btn = document.getElementById("btnSendVdTg"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending to Telegram...';
-    var title = document.getElementById("vdTitleInput").value.trim() || (ptProfile.name + " ❤️ " + myProfile.name);
-    var fd = new FormData(); fd.append("video", lastGeneratedVideoBlob, "couple_memory." + lastGeneratedVideoExt); fd.append("title", title); fd.append("send_to_tg", "1");
-    try {
-        var r = await fetch(buildUrl("/api/export_video"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
-        if (d.ok) {
-            if (d.download_url) document.getElementById("btnDownloadVd").href = d.download_url;
-            showToast("Sent to Telegram! 🎬", "Check your Telegram Bot chat to save your video!", "success");
-        } else showToast("Send Failed", d.error || "Could not send video.", "error");
-    } catch (e) { showToast("Upload Error", "Video upload failed. Try fewer photos.", "error"); }
-    btn.disabled = false; btn.innerHTML = '<i class="fab fa-telegram-plane"></i> Send to Telegram';
-}
-
-function openDisplayMode() { 
-    closeSidebar();
-    document.getElementById("displayModal").classList.add("active"); 
-}
-
+function openDisplayMode() { closeSidebar(); document.getElementById("displayModal").classList.add("active"); }
 function switchTab(id, btn) {
     document.querySelectorAll(".tab-view").forEach(function(t){ t.classList.remove("active"); });
     var el = document.getElementById(id + "Tab"); if (el) el.classList.add("active");
     document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.remove("active"); });
-    if (btn) btn.classList.add("active");
-    else { var m = document.querySelector('.nav-btn[data-tab="' + id + '"]'); if (m) m.classList.add("active"); }
+    if (btn) btn.classList.add("active"); else { var m = document.querySelector('.nav-btn[data-tab="' + id + '"]'); if (m) m.classList.add("active"); }
     closeSidebar();
     if(id==="chat") setTimeout(function(){var w=document.getElementById("chatWindow");w.scrollTop=w.scrollHeight;}, 100);
     if(id==="gallery") fetchG();
@@ -1691,9 +851,8 @@ function switchTab(id, btn) {
 function openSidebar() { document.getElementById("sidebar").classList.add("open"); document.getElementById("sidebarOverlay").style.display = "block"; setTimeout(function(){ document.getElementById("sidebarOverlay").style.opacity = "1"; }, 10); }
 function closeSidebar() { document.getElementById("sidebar").classList.remove("open"); document.getElementById("sidebarOverlay").style.opacity = "0"; setTimeout(function(){ document.getElementById("sidebarOverlay").style.display = "none"; }, 260); }
 function closeModal(id) { var m = document.getElementById(id); if (m) m.classList.remove("active"); }
-function setTheme(theme) { sSet("cp_theme", theme); applyThemeVisuals(theme, true); closeModal("displayModal"); showToast("Theme Applied", THEME_META[theme].name + " activated!", "theme"); }
 
 bootApp();
 </script>
 </body>
-                                                                                                                                                   </html>
+</html>
