@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.maxcaier34_source.twa",
+      "sha256_cert_fingerprints": [
+        "56:6C:9A:3E:0D:4C:85:50:E8:69:91:90:3B:D3:F5:1D:53:87:FA:6C:DA:51:10:BF:56:31:D5:11:DD:8E:18:43"
+      ]
+    }
+  }
+]
