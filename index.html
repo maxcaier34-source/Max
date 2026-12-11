@@ -6,7 +6,7 @@
 <title>Our Universe ❤️</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#ff4d85">
-<script>if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
+<script>if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -37,7 +37,6 @@ html, body {
 .click-anim{transition:transform 0.1s cubic-bezier(0.4, 0, 0.2, 1)!important;}
 .click-anim:active{transform:scale(0.95)!important;}
 
-/* Dynamic Backgrounds for ALL 7 Themes */
 #themeBg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden}
 .ocean-wave{position:absolute;left:-10%;width:220%;bottom:-10px;opacity:.42;animation:waveSlide 10s linear infinite}
 .ocean-wave.w2{bottom:14px;opacity:.25;animation:waveSlideRev 15s linear infinite}
@@ -51,7 +50,6 @@ html, body {
 .sunset-sun{position:absolute;top:72px;right:-30px;width:195px;height:195px;border-radius:50%;background:radial-gradient(circle,rgba(255,235,150,.85) 0%,rgba(255,130,65,.35) 58%,transparent 72%);animation:pulseGlow 5.5s ease-in-out infinite}
 .night-moon{position:absolute;top:74px;right:24px;font-size:62px;color:rgba(241,245,249,.22);filter:drop-shadow(0 0 18px rgba(148,163,184,.35));animation:pulseGlow 6.5s ease-in-out infinite}
 
-/* Splash & Toasts */
 #splashScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg-color);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s ease}
 .splash-heart{font-size:64px;color:var(--primary);animation:heartBeat 1.2s infinite alternate;filter:drop-shadow(0 0 15px var(--primary-glow))}
 .splash-text{font-size:24px;font-weight:800;color:var(--text-dark);margin-top:20px;letter-spacing:1px}
@@ -68,7 +66,6 @@ html, body {
 .toast-title{font-size:13px;font-weight:800;margin-bottom:2px}
 .toast-msg{font-size:12.5px;color:var(--text-gray);line-height:1.35;word-break:break-word}
 
-/* UI Elements */
 .card-modal{background:var(--modal-bg);color:var(--text-dark);padding:26px 22px;border-radius:26px;text-align:center;width:100%;max-width:400px;border:1px solid var(--border-color);box-shadow:0 20px 45px rgba(0,0,0,.3);animation:scaleUp .25s ease;max-height:92vh;overflow-y:auto}
 .app-icon{width:60px;height:60px;border-radius:20px;background:var(--primary);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 8px 22px var(--primary-glow)}
 .input-group{text-align:left;margin-top:8px}
@@ -89,32 +86,25 @@ html, body {
 input:checked+.slider{background-color:var(--primary)}
 input:checked+.slider:before{transform:translateX(20px)}
 
-/* Core Structure Layout */
 .app-shell{max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;z-index:1;background:transparent;min-height:100vh;}
 
-/* TOP BAR */
 .top-nav{position:sticky;top:0;height:65px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:var(--nav-bg);border-bottom:1px solid var(--border-color);box-shadow:0 4px 18px rgba(0,0,0,.08);z-index:20;}
 .brand-title{font-weight:800;font-size:18px;color:var(--text-dark);display:flex;align-items:center;gap:8px}
 .nav-icon{font-size:19px;color:var(--text-dark);cursor:pointer;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--card-bg);border:1px solid var(--border-color);border-radius:13px;position:relative}
 .noti-badge{position:absolute;top:6px;right:6px;width:11px;height:11px;background:#ff3b30;border-radius:50%;border:2px solid var(--card-bg);display:none}
 
-/* BOTTOM NAV */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;height:70px;display:flex;justify-content:space-around;align-items:center;padding:0 6px;background:var(--nav-bg);border-radius:26px 26px 0 0;z-index:200;border-top:1px solid var(--border-color);box-shadow:0 -6px 24px rgba(0,0,0,.12);}
 .nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-gray);font-size:18px;background:none;border:none;cursor:pointer;padding:5px 7px;min-width:46px}
 .nav-btn span{font-size:10px;font-weight:700}
 .nav-btn.active{color:var(--primary);transform:translateY(-2px)}
 
-/* MIDDLE SCROLLABLE AREA */
 .view-container{flex-grow:1;position:relative;display:flex;flex-direction:column;background:transparent;padding-bottom:75px;}
 
-/* Default Tab Padding */
 .tab-view{display:none;width:100%;height:100%;padding:16px;animation:fadeUp .22s ease;background:transparent;}
 .tab-view.active{display:block;}
 
-/* Strict Override for Chat Tab */
 #chatTab.active{display:flex!important;flex-direction:column;padding:0!important;height:calc(100vh - 135px);overflow:hidden;}
 
-/* Sidebar */
 .sidebar-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.62);z-index:9000;display:none;opacity:0;transition:opacity .25s}
 .sidebar{position:fixed;top:0;left:-310px;bottom:0;width:282px;background:var(--sidebar-bg);z-index:9500;box-shadow:8px 0 32px rgba(0,0,0,.35);border-right:1px solid var(--border-color);transition:left .28s ease;padding:22px 0 30px;overflow-y:auto}
 .sidebar.open{left:0}
@@ -125,7 +115,6 @@ input:checked+.slider:before{transform:translateX(20px)}
 .section-title{font-size:21px;font-weight:800;color:var(--text-dark);margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .action-card{background:var(--card-bg);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.06);margin-bottom:18px;border:1px solid var(--border-color)}
 
-/* Dashboard */
 .avatar-section{display:flex;justify-content:space-around;align-items:center;margin:6px 0 18px;background:var(--card-bg);padding:20px 12px;border-radius:24px;border:1px solid var(--border-color);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 .avatar-group{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;width:100px}
 .avatar-circle{width:80px;height:80px;border-radius:50%;border:3px solid var(--primary);overflow:hidden;background:var(--input-bg);box-shadow:0 6px 16px var(--primary-glow);display:flex;align-items:center;justify-content:center;}
@@ -146,7 +135,6 @@ input:checked+.slider:before{transform:translateX(20px)}
 .partner-readonly-avatar{width:68px;height:68px;border-radius:50%;overflow:hidden;border:2.5px solid var(--success);margin:0 auto 10px;background:var(--input-bg)}
 .partner-readonly-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* FULL-SCREEN CHAT FIX */
 .chat-container{display:flex;flex-direction:column;width:100%;height:100%;background:transparent;}
 .chat-header{flex-shrink:0;height:65px;display:flex;align-items:center;gap:12px;padding:0 15px;background:var(--nav-bg);border-bottom:1px solid var(--border-color);box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .chat-header-avatar{width:42px;height:42px;border-radius:50%;border:2px solid var(--primary);overflow:hidden;flex-shrink:0;background:var(--input-bg)}
@@ -157,7 +145,6 @@ input:checked+.slider:before{transform:translateX(20px)}
 .status-dot{width:8px;height:8px;border-radius:50%;background:var(--text-gray);display:inline-block}
 .status-dot.online{background:var(--success)}
 
-/* Messages Area */
 .chat-messages{flex-grow:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:transparent;scrollbar-width:none;}
 .chat-messages::-webkit-scrollbar {display:none;}
 .msg-row{display:flex;align-items:flex-end;gap:8px;max-width:85%}
@@ -175,7 +162,6 @@ input:checked+.slider:before{transform:translateX(20px)}
 .msg-img{width:100%;max-width:240px;border-radius:14px;margin-top:4px;display:block}
 .chat-audio{width:220px;max-width:100%;height:38px;border-radius:20px;outline:none;}
 
-/* Chat Input Bar */
 .chat-input-area{flex-shrink:0;height:65px;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--nav-bg);border-top:1px solid var(--border-color);box-shadow:0 -4px 15px rgba(0,0,0,.05);transition:opacity 0.2s;}
 .chat-input-area input[type="text"]{flex:1;min-width:0;padding:12px 16px;border-radius:24px;border:1.5px solid var(--border-color);background:var(--input-bg);color:var(--text-dark);outline:none;font-size:14.5px;box-shadow:inset 0 2px 5px rgba(0,0,0,0.02);font-weight:normal;letter-spacing:normal;}
 .chat-input-area input[type="text"]:focus{border-color:var(--primary)}
@@ -184,7 +170,6 @@ input:checked+.slider:before{transform:translateX(20px)}
 .recording{animation:pulseRed 1s infinite;color:#ef4444!important;border-color:#ef4444!important}
 .disabled-area {opacity:0.4; pointer-events:none;}
 
-/* Reactions */
 .reaction-badge{position:absolute;bottom:-10px;right:10px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;padding:2px 6px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,0.1);z-index:2;animation:scaleUp 0.2s ease;}
 .msg-row.mine .reaction-badge{right:auto;left:10px;}
 .reaction-picker{display:none;position:absolute;top:-45px;right:0;background:var(--modal-bg);border:1px solid var(--border-color);border-radius:20px;padding:6px;gap:8px;box-shadow:0 8px 25px rgba(0,0,0,0.2);z-index:10;animation:fadeUp 0.2s ease;}
@@ -193,7 +178,6 @@ input:checked+.slider:before{transform:translateX(20px)}
 .r-emoji{font-size:22px;cursor:pointer;transition:transform 0.15s;}
 .r-emoji:active{transform:scale(1.4);}
 
-/* Songs, Gallery, VD, Profiles */
 .song-count-badge{font-size:12px;font-weight:800;background:var(--primary);color:#fff;padding:4px 11px;border-radius:20px}
 .song-card{background:var(--card-bg);border:1.5px solid var(--border-color);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 5px 16px rgba(0,0,0,.05)}
 .song-card.playing{border-color:var(--primary);box-shadow:0 6px 20px var(--primary-glow)}
@@ -218,14 +202,12 @@ input:checked+.slider:before{transform:translateX(20px)}
 .gal-img{width:100%;height:165px;object-fit:cover;cursor:pointer;display:block}
 .gal-date{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:10px;padding:12px 8px 5px;text-align:right;pointer-events:none}
 
-/* Help Guide Styling */
 .help-step{background:var(--input-bg);border:1px solid var(--border-color);border-radius:16px;padding:14px;margin-bottom:12px;text-align:left}
 .help-step h4{font-size:14px;font-weight:800;color:var(--primary);margin-bottom:6px;display:flex;align-items:center;gap:7px}
 .help-step p, .help-step li{font-size:12.5px;color:var(--text-dark);line-height:1.55}
 .help-step ul{padding-left:18px;margin-top:4px}
 .help-code{background:var(--card-bg);border:1px solid var(--border-color);padding:2px 7px;border-radius:6px;font-weight:800;color:var(--primary);font-size:12px}
 
-/* Modals */
 .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);z-index:10000;display:none;align-items:flex-end}
 .modal.active{display:flex}
 .modal.center-modal{align-items:center;justify-content:center;padding:20px;z-index:10500}
@@ -252,7 +234,6 @@ input:checked+.slider:before{transform:translateX(20px)}
 </head>
 <body class="theme-light">
 
-<!-- SPLASH SCREEN -->
 <div id="splashScreen">
     <i class="fas fa-heart splash-heart"></i>
     <div class="splash-text">Our Universe</div>
@@ -260,7 +241,6 @@ input:checked+.slider:before{transform:translateX(20px)}
 
 <div id="themeBg"></div><div id="toastContainer"></div>
 
-<!-- SIDEBAR -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
@@ -279,10 +259,8 @@ input:checked+.slider:before{transform:translateX(20px)}
     <div class="menu-item click-anim" onclick="openHelpModal()"><i class="fas fa-question-circle"></i> Help & User Guide (အသုံးပြုနည်း)</div>
 </div>
 
-<!-- MAIN SHELL -->
 <div class="app-shell" id="mainShell">
     
-    <!-- TOP NAV -->
     <div class="top-nav">
         <div class="nav-icon click-anim" onclick="openSidebar()"><i class="fas fa-bars"></i></div>
         <div class="brand-title"><i class="fas fa-heart theme-brand-icon"></i> <span>Forever</span></div>
@@ -292,10 +270,8 @@ input:checked+.slider:before{transform:translateX(20px)}
         </div>
     </div>
 
-    <!-- MIDDLE VIEW CONTAINER -->
     <div class="view-container">
         
-        <!-- HOME TAB -->
         <main id="homeTab" class="tab-view active">
             <div class="avatar-section">
                 <div class="avatar-group click-anim" onclick="openPartnerModal()">
@@ -356,7 +332,6 @@ input:checked+.slider:before{transform:translateX(20px)}
             </div>
         </main>
 
-        <!-- CHAT TAB -->
         <main id="chatTab" class="tab-view">
             <div class="chat-container">
                 <div class="chat-header click-anim" style="cursor:pointer;" onclick="openPartnerModal()">
@@ -381,7 +356,6 @@ input:checked+.slider:before{transform:translateX(20px)}
             </div>
         </main>
 
-        <!-- MUSIC TAB -->
         <main id="musicTab" class="tab-view">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
                 <h2 class="section-title" style="margin-bottom:0;"><i class="fas fa-music"></i> Shared Music</h2>
@@ -402,7 +376,6 @@ input:checked+.slider:before{transform:translateX(20px)}
             <div id="songsList"></div>
         </main>
 
-        <!-- VIDEO TAB -->
         <main id="videoTab" class="tab-view">
             <h2 class="section-title"><i class="fas fa-film"></i> Cinematic Video</h2>
             <div class="action-card">
@@ -451,7 +424,6 @@ input:checked+.slider:before{transform:translateX(20px)}
             </div>
         </main>
 
-        <!-- PROFILES & CONNECT TAB -->
         <main id="profilesTab" class="tab-view">
             <h2 class="section-title"><i class="fas fa-user-circle"></i> Profiles & Connect</h2>
             <div class="action-card" style="text-align:center;">
@@ -480,7 +452,6 @@ input:checked+.slider:before{transform:translateX(20px)}
             </div>
         </main>
 
-        <!-- SETTINGS TAB -->
         <main id="settingsTab" class="tab-view">
             <h2 class="section-title"><i class="fas fa-cog"></i> Settings & OTP</h2>
             <div class="action-card">
@@ -544,9 +515,8 @@ input:checked+.slider:before{transform:translateX(20px)}
             </div>
             <div id="notesList" style="display:flex;flex-direction:column;gap:12px;"></div>
         </main>
-    </div> <!-- /view-container -->
+    </div>
 
-    <!-- BOTTOM NAV -->
     <div class="bottom-nav">
         <button class="nav-btn active click-anim" data-tab="home" onclick="switchTab('home',this)"><i class="fas fa-home"></i><span>Home</span></button>
         <button class="nav-btn click-anim" data-tab="chat" onclick="switchTab('chat',this)"><i class="fas fa-comment-dots"></i><span>Chat</span></button>
@@ -557,7 +527,6 @@ input:checked+.slider:before{transform:translateX(20px)}
     </div>
 </div>
 
-<!-- THEMES & COLOR MODAL -->
 <div class="modal" id="displayModal">
     <div class="modal-content">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
@@ -578,7 +547,6 @@ input:checked+.slider:before{transform:translateX(20px)}
     </div>
 </div>
 
-<!-- NOTIFICATIONS MODAL -->
 <div class="modal" id="notiModal">
     <div class="modal-content">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
@@ -589,19 +557,16 @@ input:checked+.slider:before{transform:translateX(20px)}
     </div>
 </div>
 
-<!-- HELP & USER GUIDE MODAL -->
 <div class="modal" id="helpModal">
     <div class="modal-content">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
             <h3 style="font-size:19px;font-weight:800;"><i class="fas fa-question-circle" style="color:var(--primary);margin-right:6px;"></i> App အကြောင်းနှင့် အသုံးပြုနည်း</h3>
             <button class="close-btn click-anim" onclick="closeModal('helpModal')"><i class="fas fa-times"></i></button>
         </div>
-        
         <div class="help-step">
             <h4><i class="fas fa-heart"></i> ၁။ Our Universe App အကြောင်း</h4>
             <p><strong>Our Universe</strong> သည် ချစ်သူနှစ်ဦးအတွက် သီးသန့်ဖန်တီးထားသော Private Couple App ဖြစ်ပါသည်။ အမှတ်တရဓာတ်ပုံများ၊ သီချင်းများ၊ ဗီဒီယိုများနှင့် စကားပြောခန်းတို့ကို Telegram Cloud နှင့် ချိတ်ဆက်ပြီး လုံခြုံစွာ အသုံးပြုနိုင်ပါသည်။</p>
         </div>
-
         <div class="help-step">
             <h4><i class="fab fa-telegram-plane"></i> ၂။ Telegram Bot နှင့် Login ဝင်နည်း</h4>
             <ul>
@@ -610,7 +575,6 @@ input:checked+.slider:before{transform:translateX(20px)}
                 <li>App ၏ <strong>Settings</strong> ထဲသို့သွားပြီး ထို ID ကိုထည့်ကာ <strong>Send OTP</strong> နှိပ်ပါ။ Bot မှ ပို့ပေးသော ဂဏန်း ၅ လုံး OTP ကို ရိုက်ထည့်၍ Login ဝင်ပါ။</li>
             </ul>
         </div>
-
         <div class="help-step">
             <h4><i class="fas fa-link"></i> ၃။ Partner ချိတ်ဆက်နည်း နှင့် ဖြုတ်နည်း</h4>
             <ul>
@@ -619,7 +583,6 @@ input:checked+.slider:before{transform:translateX(20px)}
                 <li><strong>Chat Auto ဖျက်ခြင်း:</strong> Partner Unlink ဖြုတ်လိုက်သည်နှင့် နှစ်ဦးကြား ပြောထားသော စာ၊ ပုံနှင့် Voice Chat များအားလုံး Database မှ <strong>Auto အပြီးတိုင် ပျက်သွားပါမည်</strong>။</li>
             </ul>
         </div>
-
         <div class="help-step">
             <h4><i class="fas fa-star"></i> ၄။ အဓိက လုပ်ဆောင်ချက်များ</h4>
             <ul>
@@ -629,12 +592,10 @@ input:checked+.slider:before{transform:translateX(20px)}
                 <li><strong>Themes & Color:</strong> Background Animation ပါဝင်သော Theme ၇ မျိုးနှင့် အရောင်များကို စိတ်ကြိုက်ပြောင်းလဲနိုင်ပါသည်။</li>
             </ul>
         </div>
-
         <button class="btn-primary click-anim" onclick="closeModal('helpModal')">နားလည်ပါပြီ ❤️</button>
     </div>
 </div>
 
-<!-- PARTNER VIEW MODAL -->
 <div class="modal center-modal" id="partnerViewModal">
     <div class="card-modal">
         <div class="profile-upload" style="cursor:default;"><img id="pvPic" src="" alt="Partner" onerror="this.src=DEFAULT_PT_PIC"></div>
@@ -644,17 +605,27 @@ input:checked+.slider:before{transform:translateX(20px)}
     </div>
 </div>
 
-<!-- CONFIRM MODAL -->
-<div class="modal center-modal" id="confirmModal"><div class="card-modal" style="max-width:340px;padding:24px;">
-    <h3 id="confirmModalTitle" style="font-size:18px;font-weight:800;margin-bottom:8px;">Are you sure?</h3>
-    <p id="confirmModalMsg" style="font-size:13.5px;color:var(--text-gray);margin-bottom:20px;"></p>
-    <div style="display:flex;gap:10px;">
-        <button class="btn-sub click-anim" style="flex:1;" onclick="resolveConfirm(false)">Cancel</button>
-        <button class="btn-primary click-anim" id="confirmModalOkBtn" style="flex:1;" onclick="resolveConfirm(true)">Confirm</button>
+<div class="modal center-modal" id="confirmModal">
+    <div class="card-modal" style="max-width:340px;padding:24px;">
+        <h3 id="confirmModalTitle" style="font-size:18px;font-weight:800;margin-bottom:8px;">Are you sure?</h3>
+        <p id="confirmModalMsg" style="font-size:13.5px;color:var(--text-gray);margin-bottom:20px;"></p>
+        <div style="display:flex;gap:10px;">
+            <button class="btn-sub click-anim" style="flex:1;" onclick="resolveConfirm(false)">Cancel</button>
+            <button class="btn-primary click-anim" id="confirmModalOkBtn" style="flex:1;" onclick="resolveConfirm(true)">Confirm</button>
+        </div>
     </div>
-</div></div>
+</div>
 
 <script>
+/*========================================================================*/
+/* 🔗 API BASE URL - BACKEND CONNECTION                                   */
+/*========================================================================*/
+const API_BASE = "https://goldfish-cassette-tiptoeing.ngrok-free.dev";
+/*========================================================================*/
+
+// Helper to auto-prepend API_BASE to all fetch requests and media URLs
+const buildUrl = (path) => path.startsWith("http") ? path : `${API_BASE}${path}`;
+
 var DEFAULT_ME_PIC = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffd6e7"/><circle cx="50" cy="38" r="18" fill="#ff4d85"/><path d="M20 90 C20 65 80 65 80 90 Z" fill="#ff4d85"/></svg>');
 var DEFAULT_PT_PIC = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#e0e7ff"/><circle cx="50" cy="38" r="18" fill="#6366f1"/><path d="M20 90 C20 65 80 65 80 90 Z" fill="#6366f1"/></svg>');
 var ACCENT_COLORS = ["#ff4d85","#e11d48","#ea580c","#f59e0b","#16a34a","#0d9488","#0284c7","#2563eb","#6366f1","#9333ea","#ec4899","#64748b"];
@@ -743,7 +714,7 @@ function openHelpModal() {
 
 async function loadBotInfo() {
     try {
-        var r = await fetch("/api/bot_info"), d = await r.json();
+        var r = await fetch(buildUrl("/api/bot_info"), { headers: { "ngrok-skip-browser-warning": "true" } }), d = await r.json();
         if (d.ok && d.bot_username) {
             var tag = "@" + d.bot_username;
             var el1 = document.getElementById("helpBotUsername");
@@ -801,7 +772,6 @@ function applyThemeVisuals(theme, updateAccent) {
     renderThemeBg(currentTheme);
 }
 
-/* ALL 7 THEMES BACKGROUND ANIMATIONS */
 function renderThemeBg(theme) {
     var bg = document.getElementById("themeBg"), html = "", i;
     if (theme === "theme-ocean") {
@@ -852,7 +822,6 @@ function renderThemeBg(theme) {
             html += '<i class="fas fa-heart ambient-float" style="left:'+(Math.random()*96)+'%;font-size:'+(13+Math.random()*9)+'px;color:#ea580c;animation-duration:'+(7+Math.random()*5)+'s;animation-delay:'+(Math.random()*4)+'s;"></i>';
         }
     } else {
-        /* theme-light */
         for (i = 0; i < 14; i++) {
             html += '<i class="fas fa-heart ambient-float" style="left:'+(Math.random()*96)+'%;font-size:'+(14+Math.random()*10)+'px;color:'+config.primary+';animation-duration:'+(7+Math.random()*5)+'s;animation-delay:'+(Math.random()*4)+'s;"></i>';
         }
@@ -881,7 +850,7 @@ function updateConnectionUI() {
 async function syncPartnerState() {
     if (!tgId) return;
     try {
-        var pr = await fetch("/api/get_partner", { headers:{"X-User-ID":tgId} }), pd = await pr.json();
+        var pr = await fetch(buildUrl("/api/get_partner"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), pd = await pr.json();
         if (!pd.ok) return;
 
         if (pd.my_profile && pd.my_profile.name && !profileDirty) {
@@ -922,7 +891,6 @@ async function syncPartnerState() {
             updateConnectionUI(); updDash();
             if (wasNew) { fetchChat(); fetchSongs(); fetchG(); fetchN(); }
         } else if (partnerId) {
-            /* Partner unlinked: Auto-clear chat, keep personal gallery/music/notes */
             partnerId = "";
             sDel(ptIdKey(tgId)); sDel(ptProfKey(tgId));
             ptProfile = { name:"Partner", pic:DEFAULT_PT_PIC };
@@ -1012,14 +980,14 @@ async function saveMyProfile() {
     sSet(myProfKey(tgId), JSON.stringify(myProfile));
     document.getElementById("unsavedProfileHint").style.display = "none";
     updDash(); 
-    if(tgId) fetch("/api/profile", {method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId}, body:JSON.stringify({name:myProfile.name, pic:myProfile.pic, start_date:config.date})}); 
+    if(tgId) fetch(buildUrl("/api/profile"), {method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({name:myProfile.name, pic:myProfile.pic, start_date:config.date})}); 
     showToast("Saved", "Profile updated.", "success"); 
 }
 function saveSettings() {
     config.date = document.getElementById("editDate").value;
     sSet("cp_conf", JSON.stringify(config));
     updDash();
-    if (tgId) fetch("/api/profile", {method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId}, body:JSON.stringify({name:myProfile.name, pic:myProfile.pic, start_date:config.date})});
+    if (tgId) fetch(buildUrl("/api/profile"), {method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({name:myProfile.name, pic:myProfile.pic, start_date:config.date})});
     showToast("Saved", "Settings & anniversary date saved!", "success");
 }
 
@@ -1027,7 +995,7 @@ async function requestOtpForId() {
     var tid = document.getElementById("otpTargetIdInput").value.trim(); if (!tid) return showToast("Missing ID", "Enter Telegram ID first.", "error");
     document.getElementById("btnSendOtp").innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
     try {
-        var r = await fetch("/api/request_otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tg_id: tid }) }), d = await r.json();
+        var r = await fetch(buildUrl("/api/request_otp"), { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ tg_id: tid }) }), d = await r.json();
         if(d.ok) showToast("OTP Sent", "Check your Telegram Bot chat!", "success"); else showToast("Failed", d.error || "Bot Error", "error");
     } catch (e) { showToast("Network Error", "Could not reach server.", "error"); }
     document.getElementById("btnSendOtp").innerHTML = '<i class="fas fa-paper-plane"></i> Send OTP to Telegram';
@@ -1036,7 +1004,7 @@ async function verifyOTPAndLogin() {
     var tid = document.getElementById("otpTargetIdInput").value.trim(), code = document.getElementById("editCloudId").value.trim();
     if (!tid || code.length !== 5) return showToast("Invalid Input", "Enter ID and 5-digit OTP.", "error");
     try {
-        var r = await fetch("/api/verify_otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tg_id: tid, otp: code }) }), d = await r.json();
+        var r = await fetch(buildUrl("/api/verify_otp"), { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ tg_id: tid, otp: code }) }), d = await r.json();
         if (d.ok && d.tg_id) { tgId = String(d.tg_id); sSet("cp_tg", tgId); window.location.reload(); } else showToast("Failed", d.error || "Invalid OTP", "error");
     } catch (e) { showToast("Error", "Verification failed.", "error"); }
 }
@@ -1051,7 +1019,6 @@ function fallbackCopy(txt) {
     document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); showToast("ID Copied", "Share your App ID with your partner!", "success"); } catch (e) {} document.body.removeChild(ta);
 }
 
-/* CHAT SYSTEM */
 function closeAllReactions() { document.querySelectorAll('.reaction-picker').forEach(function(el){ el.classList.remove('active'); }); }
 function showReactionPicker(msgId, event) {
     event.stopPropagation(); closeAllReactions(); playSfx();
@@ -1060,12 +1027,12 @@ function showReactionPicker(msgId, event) {
 async function sendReaction(msgId, reaction) {
     closeAllReactions(); playSfx();
     if (!tgId || !partnerId) return;
-    try { var r = await fetch("/api/chat", { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId}, body:JSON.stringify({action:"react", msg_id:msgId, reaction:reaction}) }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+    try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({action:"react", msg_id:msgId, reaction:reaction}) }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
 }
 
 async function fetchChat() {
     if (!tgId || !partnerId) return;
-    try { var r = await fetch("/api/chat", { headers:{"X-User-ID":tgId} }), d = await r.json(); renderChat(d.messages || []); } catch (e) {}
+    try { var r = await fetch(buildUrl("/api/chat"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); renderChat(d.messages || []); } catch (e) {}
 }
 function renderChat(msgs) {
     var win = document.getElementById("chatWindow");
@@ -1075,8 +1042,8 @@ function renderChat(msgs) {
     win.innerHTML = msgs.map(function(m) {
         var isMe = String(m.sender) === String(tgId), body = "";
         if (m.type === "text") body = esc(m.content);
-        else if (m.type === "image") body = '<img src="/api/media/' + encodeURIComponent(m.content) + '" class="msg-img">';
-        else if (m.type === "voice") body = '<audio class="chat-audio" controls preload="metadata" src="/api/media/' + encodeURIComponent(m.content) + '"></audio>';
+        else if (m.type === "image") body = '<img src="' + buildUrl("/api/media/") + encodeURIComponent(m.content) + '" class="msg-img">';
+        else if (m.type === "voice") body = '<audio class="chat-audio" controls preload="metadata" src="' + buildUrl("/api/media/") + encodeURIComponent(m.content) + '"></audio>';
         
         var reactBadge = m.reaction ? ('<div class="reaction-badge">' + m.reaction + '</div>') : '';
         var pickerHTML = '<div class="reaction-picker" id="rp_'+m.id+'"><span class="r-emoji" onclick="sendReaction(\''+m.id+'\', \'❤️\')">❤️</span><span class="r-emoji" onclick="sendReaction(\''+m.id+'\', \'👍\')">👍</span><span class="r-emoji" onclick="sendReaction(\''+m.id+'\', \'😂\')">😂</span><span class="r-emoji" onclick="sendReaction(\''+m.id+'\', \'🥺\')">🥺</span></div>';
@@ -1090,17 +1057,17 @@ function renderChat(msgs) {
 async function sendChatText() {
     if (!tgId || !partnerId) return showToast("Not Connected", "Connect with your partner first!", "error");
     var inp = document.getElementById("chatTextInput"), txt = inp.value.trim(); if (!txt) return; inp.value = ""; playSfx();
-    try { var r = await fetch("/api/chat", { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId}, body:JSON.stringify({sender:tgId, text:txt}) }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+    try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({sender:tgId, text:txt}) }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
 }
 async function sendChatImage(e) {
     if (!tgId || !partnerId) { e.target.value = ""; return showToast("Not Connected", "Connect with your partner first!", "error"); }
     var f = e.target.files[0]; if (!f) return; var fd = new FormData(); fd.append("media", f); fd.append("type", "image"); fd.append("sender", tgId); e.target.value = "";
-    try { var r = await fetch("/api/chat", { method:"POST", body:fd, headers:{"X-User-ID":tgId} }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+    try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
 }
 async function sendChatAudioFile(e) {
     if (!tgId || !partnerId) { e.target.value = ""; return showToast("Not Connected", "Connect with your partner first!", "error"); }
     var f = e.target.files[0]; if (!f) return; var fd = new FormData(); fd.append("media", f); fd.append("type", "voice"); fd.append("sender", tgId); e.target.value = "";
-    try { var r = await fetch("/api/chat", { method:"POST", body:fd, headers:{"X-User-ID":tgId} }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+    try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
 }
 
 async function toggleVoiceRecord() {
@@ -1119,7 +1086,7 @@ async function toggleVoiceRecord() {
             stream.getTracks().forEach(function(t){ t.stop(); });
             var blob = new Blob(audioChunks, { type:mediaRecorder.mimeType || "audio/mp4" });
             var fd = new FormData(); fd.append("media", blob, "voice.mp4"); fd.append("type", "voice"); fd.append("sender", tgId);
-            try { var r = await fetch("/api/chat", { method:"POST", body:fd, headers:{"X-User-ID":tgId} }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
+            try { var r = await fetch(buildUrl("/api/chat"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); if (d.ok) renderChat(d.messages || []); } catch (e) {}
         });
     }).catch(async function(){
         var ok = await askConfirm("Mic Denied", "Microphone permission blocked. Pick an audio file instead?", "Select File", false);
@@ -1127,14 +1094,13 @@ async function toggleVoiceRecord() {
     });
 }
 
-/* PARTNER & NOTIFICATIONS */
 async function sendPartnerRequest() {
     if (!tgId) return showToast("Login Required", "Please login with OTP in Settings first.", "error");
     var pId = document.getElementById("partnerIdInput").value.trim();
     if (!pId) return showToast("Missing ID", "Please enter Partner's App ID.", "error");
     if (pId === tgId) return showToast("Invalid ID", "You cannot connect to yourself.", "error");
     try {
-        var r = await fetch("/api/send_request", { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId}, body:JSON.stringify({partner_id:pId, my_name:myProfile.name}) });
+        var r = await fetch(buildUrl("/api/send_request"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({partner_id:pId, my_name:myProfile.name}) });
         var d = await r.json();
         if (d.ok) { document.getElementById("partnerIdInput").value = ""; showToast("Request Sent ❤️", "Waiting for your partner to accept!", "success"); }
         else showToast("Request Failed", d.error || "Could not send request.", "error");
@@ -1144,7 +1110,7 @@ async function confirmUnlinkPartner() {
     var ok = await askConfirm("Unlink Partner?", "Chat history will be auto-deleted. Your Gallery, Music & Profile stay saved on your ID.", "Unlink", true);
     if (!ok) return;
     try {
-        var r = await fetch("/api/unlink_partner", { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId} });
+        var r = await fetch(buildUrl("/api/unlink_partner"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} });
         var d = await r.json();
         if (d.ok) {
             partnerId = ""; sDel(ptIdKey(tgId)); sDel(ptProfKey(tgId));
@@ -1159,7 +1125,7 @@ async function confirmUnlinkPartner() {
 async function fetchNotis() {
     if (!tgId) return;
     try {
-        var r = await fetch("/api/get_notifications", { headers:{"X-User-ID":tgId} }), d = await r.json();
+        var r = await fetch(buildUrl("/api/get_notifications"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
         var notis = d.notifications || []; notiCache = notis;
         var badge = document.getElementById("notiBadge");
         if (notis.length) {
@@ -1172,12 +1138,12 @@ async function fetchNotis() {
         } else { badge.style.display = "none"; document.getElementById("notiList").innerHTML = '<p style="font-size:13px;color:var(--text-gray);text-align:center;padding:16px 0;">No new notifications</p>'; }
     } catch(e){}
 }
-async function dismissNoti(nid) { try { await fetch("/api/dismiss_notification", { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId}, body:JSON.stringify({noti_id:nid}) }); fetchNotis(); } catch (e) {} }
-async function rejectPartner(nid) { try { await fetch("/api/reject_request", { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId}, body:JSON.stringify({noti_id:nid}) }); fetchNotis(); showToast("Request Declined", "Connection request removed.", "theme"); } catch (e) {} }
+async function dismissNoti(nid) { try { await fetch(buildUrl("/api/dismiss_notification"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({noti_id:nid}) }); fetchNotis(); } catch (e) {} }
+async function rejectPartner(nid) { try { await fetch(buildUrl("/api/reject_request"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({noti_id:nid}) }); fetchNotis(); showToast("Request Declined", "Connection request removed.", "theme"); } catch (e) {} }
 async function acceptPartner(nid) {
     var item = notiCache.find(function(x){ return String(x.id) === String(nid); }); if (!item) return;
     try {
-        var r = await fetch("/api/accept_request", { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId}, body:JSON.stringify({noti_id:item.id, partner_id:item.from_id}) });
+        var r = await fetch(buildUrl("/api/accept_request"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({noti_id:item.id, partner_id:item.from_id}) });
         var d = await r.json(); if (!d.ok) return showToast("Error", "Could not accept request.", "error");
         partnerId = String(item.from_id); sSet(ptIdKey(tgId), partnerId);
         ptProfile = { name: item.from_name || "Partner", pic: DEFAULT_PT_PIC };
@@ -1189,7 +1155,6 @@ async function acceptPartner(nid) {
     } catch (e) {}
 }
 
-/* SHARED MUSIC (3 MAX) */
 function onSongFilePicked(e) { var f = e.target.files[0]; document.getElementById("songFileLabel").innerText = f ? ("Selected: " + f.name) : "Tap to select audio file (MP3, M4A, WAV)"; }
 async function uploadSong() {
     if (!tgId) return showToast("Login Required", "Connect with OTP in Settings first.", "error");
@@ -1200,7 +1165,7 @@ async function uploadSong() {
     var btn = document.getElementById("btnUploadSong"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
     var fd = new FormData(); fd.append("title", title); fd.append("added_by_name", myProfile.name || "Me"); fd.append("song", file);
     try {
-        var r = await fetch("/api/songs", { method:"POST", body:fd, headers:{"X-User-ID":tgId} }), d = await r.json();
+        var r = await fetch(buildUrl("/api/songs"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
         if (d.ok) {
             tInp.value = ""; fInp.value = "";
             document.getElementById("songFileLabel").innerText = "Tap to select audio file (MP3, M4A, WAV)";
@@ -1213,7 +1178,7 @@ async function uploadSong() {
 }
 async function fetchSongs() {
     if (!tgId) return;
-    try { var r = await fetch("/api/songs", { headers:{"X-User-ID":tgId} }), d = await r.json(); if (d.ok) renderSongs(d.songs || []); } catch (e) {}
+    try { var r = await fetch(buildUrl("/api/songs"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(); if (d.ok) renderSongs(d.songs || []); } catch (e) {}
 }
 function renderSongs(songs) {
     songsCache = songs || [];
@@ -1228,7 +1193,7 @@ function renderSongs(songs) {
     var c = document.getElementById("songsList");
     if (!cnt) { c.innerHTML = '<div class="action-card" style="text-align:center;color:var(--text-gray);font-size:13.5px;">No shared songs yet. Add up to 3 favorite songs to listen together! 🎶</div>'; return; }
     c.innerHTML = songsCache.map(function(s) {
-        return '<div class="song-card" id="songCard_' + esc(s.id) + '"><div class="song-top"><button class="song-play-btn click-anim" id="playBtn_' + esc(s.id) + '" onclick="toggleSongPlay(\'' + esc(s.id) + '\')"><i class="fas fa-play"></i></button><div class="song-meta"><div class="song-title">' + esc(s.title) + '</div><div class="song-sub">Added by ' + esc(s.added_by_name || "Partner") + ' • ' + esc(s.date || "") + '</div></div><button class="song-del-btn click-anim" onclick="deleteSong(\'' + esc(s.id) + '\')"><i class="fas fa-trash"></i></button></div><audio id="audio_' + esc(s.id) + '" class="song-audio" controls preload="metadata" src="/api/media/' + encodeURIComponent(s.file_id) + '" onplay="onAudioState(\'' + esc(s.id) + '\',true)" onpause="onAudioState(\'' + esc(s.id) + '\',false)" onended="onAudioState(\'' + esc(s.id) + '\',false)"></audio></div>';
+        return '<div class="song-card" id="songCard_' + esc(s.id) + '"><div class="song-top"><button class="song-play-btn click-anim" id="playBtn_' + esc(s.id) + '" onclick="toggleSongPlay(\'' + esc(s.id) + '\')"><i class="fas fa-play"></i></button><div class="song-meta"><div class="song-title">' + esc(s.title) + '</div><div class="song-sub">Added by ' + esc(s.added_by_name || "Partner") + ' • ' + esc(s.date || "") + '</div></div><button class="song-del-btn click-anim" onclick="deleteSong(\'' + esc(s.id) + '\')"><i class="fas fa-trash"></i></button></div><audio id="audio_' + esc(s.id) + '" class="song-audio" controls preload="metadata" src="' + buildUrl("/api/media/") + encodeURIComponent(s.file_id) + '" onplay="onAudioState(\'' + esc(s.id) + '\',true)" onpause="onAudioState(\'' + esc(s.id) + '\',false)" onended="onAudioState(\'' + esc(s.id) + '\',false)"></audio></div>';
     }).join("");
 }
 function toggleSongPlay(id) { var a = document.getElementById("audio_" + id); if (!a) return; if (a.paused) a.play().catch(function(){ showToast("Playback", "Tap the audio play button.", "theme"); }); else a.pause(); }
@@ -1237,12 +1202,11 @@ async function deleteSong(id) {
     var s = songsCache.find(function(x){ return String(x.id) === String(id); }), title = s ? s.title : "this song";
     var ok = await askConfirm("Delete Song?", 'Remove "' + title + '" from your shared playlist?', "Delete", true); if (!ok) return;
     try {
-        var r = await fetch("/api/delete_song/" + encodeURIComponent(id), { method:"POST", headers:{"X-User-ID":tgId} }), d = await r.json();
+        var r = await fetch(buildUrl("/api/delete_song/") + encodeURIComponent(id), { method:"POST", headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
         if (d.ok) { lastSongsKey = ""; renderSongs(d.songs || []); showToast("Song Deleted", '"' + title + '" removed.', "theme"); }
     } catch (e) {}
 }
 
-/* SHARED GALLERY */
 async function uploadPhoto(e) {
     if (!tgId) { e.target.value = ""; return showToast("Login Required", "Connect with OTP in Settings first.", "error"); }
     var f = e.target.files[0]; if (!f) return;
@@ -1250,7 +1214,7 @@ async function uploadPhoto(e) {
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; }
     var fd = new FormData(); fd.append("photo", f); fd.append("caption", "Shared Space"); e.target.value = "";
     try {
-        var r = await fetch("/api/upload_photo", { method:"POST", body:fd, headers:{"X-User-ID":tgId} }), d = await r.json();
+        var r = await fetch(buildUrl("/api/upload_photo"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
         if (d.ok) {
             if (d.memories) renderGallery(d.memories);
             else fetchG();
@@ -1263,45 +1227,43 @@ function renderGallery(list) {
     galleryCache = list || [];
     sSet(galCacheKey(tgId), JSON.stringify(galleryCache));
     document.getElementById("galleryList").innerHTML = galleryCache.length ? galleryCache.map(function(m){
-        return '<div class="gal-card click-anim" onclick="delPhoto(\'' + esc(m.id) + '\')"><img src="/api/media/' + encodeURIComponent(m.file_id) + '" class="gal-img" alt="Memory"><div class="gal-date">' + esc(m.date || "") + '</div></div>';
+        return '<div class="gal-card click-anim" onclick="delPhoto(\'' + esc(m.id) + '\')"><img src="' + buildUrl("/api/media/") + encodeURIComponent(m.file_id) + '" class="gal-img" alt="Memory"><div class="gal-date">' + esc(m.date || "") + '</div></div>';
     }).join("") : '<p style="grid-column:span 2;text-align:center;color:var(--text-gray);font-size:13px;padding:30px 0;">No photos yet. Tap + Add to upload.</p>';
 }
 async function fetchG() {
     if (!tgId) return;
     try {
-        var r = await fetch("/api/memories", { headers:{"X-User-ID":tgId} }), d = await r.json();
+        var r = await fetch(buildUrl("/api/memories"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
         if (d.ok) renderGallery(d.memories || []);
     } catch (e) {}
 }
 async function delPhoto(id) {
     var ok = await askConfirm("Delete Photo?", "Remove this photo from gallery?", "Delete", true); if (!ok) return;
     try {
-        var r = await fetch("/api/delete_memory/" + encodeURIComponent(id), { method:"POST", headers:{"X-User-ID":tgId} }), d = await r.json();
+        var r = await fetch(buildUrl("/api/delete_memory/") + encodeURIComponent(id), { method:"POST", headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
         if (d.memories) renderGallery(d.memories); else fetchG();
         showToast("Photo Removed", "Deleted from gallery.", "theme");
     } catch (e) {}
 }
 
-/* LOVE CARDS */
 async function submitNote() {
     if (!tgId) return showToast("Login Required", "Connect with OTP in Settings first.", "error");
     var t = document.getElementById("noteTitle").value.trim() || "Love Note", b = document.getElementById("noteBody").value.trim();
     if (!b) return showToast("Empty Card", "Please write a message first.", "error");
     try {
-        var r = await fetch("/api/notes", { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId}, body:JSON.stringify({title:t, text:b}) }), d = await r.json();
+        var r = await fetch(buildUrl("/api/notes"), { method:"POST", headers:{"Content-Type":"application/json","X-User-ID":tgId, "ngrok-skip-browser-warning": "true"}, body:JSON.stringify({title:t, text:b}) }), d = await r.json();
         if (d.ok) { document.getElementById("noteTitle").value = ""; document.getElementById("noteBody").value = ""; fetchN(); showToast("Love Card Saved ❤️", "Shared with your partner!", "success"); }
     } catch (e) {}
 }
 async function fetchN() {
     if (!tgId) return;
     try {
-        var r = await fetch("/api/notes", { headers:{"X-User-ID":tgId} }), d = await r.json(), list = d.notes || [];
+        var r = await fetch(buildUrl("/api/notes"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(), list = d.notes || [];
         document.getElementById("notesList").innerHTML = list.length ? list.map(function(n){ return '<div style="background:var(--card-bg);padding:16px;border-radius:18px;border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div style="flex:1;min-width:0;"><h3 style="font-size:15.5px;font-weight:800;">' + esc(n.title) + '</h3><p style="margin:7px 0;color:var(--text-gray);font-size:13.5px;white-space:pre-wrap;line-height:1.45;">' + esc(n.text) + '</p><small style="color:var(--primary);font-weight:700;">' + esc(n.date) + '</small></div><button class="song-del-btn click-anim" onclick="delNote(\'' + esc(n.id) + '\')"><i class="fas fa-trash"></i></button></div>'; }).join("") : '<p style="text-align:center;color:var(--text-gray);font-size:13px;padding:20px 0;">No love cards yet.</p>';
     } catch (e) {}
 }
-async function delNote(id) { var ok = await askConfirm("Delete Love Card?", "Remove this card permanently?", "Delete", true); if (!ok) return; try { await fetch("/api/delete_note/" + encodeURIComponent(id), { method:"POST", headers:{"X-User-ID":tgId} }); fetchN(); showToast("Card Deleted", "Love card removed.", "theme"); } catch (e) {} }
+async function delNote(id) { var ok = await askConfirm("Delete Love Card?", "Remove this card permanently?", "Delete", true); if (!ok) return; try { await fetch(buildUrl("/api/delete_note/") + encodeURIComponent(id), { method:"POST", headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }); fetchN(); showToast("Card Deleted", "Love card removed.", "theme"); } catch (e) {} }
 
-/* CINEMATIC VIDEO GENERATOR (UP TO 12 PHOTOS & UP TO 40 SECONDS) */
 function loadImgAsync(src) {
     return new Promise(function(resolve) {
         var img = new Image();
@@ -1349,7 +1311,7 @@ function refreshVdMusicSelect() {
     var sel = document.getElementById("vdMusicSelect"); if (!sel) return;
     var cur = sel.value;
     var html = '<option value="">No Music (Silent)</option><option value="__local__">Pick Audio File from Phone...</option>';
-    songsCache.forEach(function(s) { html += '<option value="/api/media/' + encodeURIComponent(s.file_id) + '">🎵 ' + esc(s.title) + '</option>'; });
+    songsCache.forEach(function(s) { html += '<option value="' + buildUrl("/api/media/") + encodeURIComponent(s.file_id) + '">🎵 ' + esc(s.title) + '</option>'; });
     sel.innerHTML = html;
     if (cur) sel.value = cur;
     onVdMusicSelectChange();
@@ -1378,11 +1340,11 @@ function removeVdPhoto(idx) {
 async function loadGalleryIntoVideo() {
     if (!tgId) return showToast("Login Required", "Connect with OTP in Settings first.", "error");
     try {
-        var r = await fetch("/api/memories", { headers:{"X-User-ID":tgId} }), d = await r.json(), list = d.memories || [];
+        var r = await fetch(buildUrl("/api/memories"), { headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json(), list = d.memories || [];
         if (!list.length) return showToast("Empty Gallery", "Upload photos to Shared Gallery first.", "theme");
         var added = 0;
         list.forEach(function(m) {
-            var url = "/api/media/" + encodeURIComponent(m.file_id);
+            var url = buildUrl("/api/media/") + encodeURIComponent(m.file_id);
             if (vdPhotos.length < 12 && vdPhotos.indexOf(url) === -1) {
                 vdPhotos.push(url);
                 added++;
@@ -1443,7 +1405,6 @@ async function generateMemoryVideo() {
     var videoStream = canvas.captureStream(25);
     var combinedTracks = videoStream.getVideoTracks().slice();
 
-    /* Optional Background Audio Mixing */
     var audioEl = null, audioCtx = null;
     var musicSel = document.getElementById("vdMusicSelect").value;
     var audioSrc = "";
@@ -1507,7 +1468,6 @@ async function generateMemoryVideo() {
     var daysLine = getDaysTogether() + " Days Together";
     var primaryCol = config.primary || "#ff4d85";
 
-    /* Pre-generate floating heart particles */
     var particles = [];
     for (var p = 0; p < 22; p++) {
         particles.push({
@@ -1535,13 +1495,11 @@ async function generateMemoryVideo() {
     }
 
     function drawSlidePhoto(img, idx, progress) {
-        /* 1. Blurred ambient background fill */
         ctx.save();
         ctx.filter = "blur(22px) brightness(0.55)";
         drawCover(ctx, img, -20, -20, W + 40, H + 40, 1.15);
         ctx.restore();
 
-        /* 2. Soft theme tint gradient */
         var grad = ctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, "rgba(0,0,0,0.35)");
         grad.addColorStop(0.5, "rgba(0,0,0,0.08)");
@@ -1549,7 +1507,6 @@ async function generateMemoryVideo() {
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        /* 3. Ken Burns motion (alternating zoom & pan) */
         var mode = idx % 4;
         var zoom = 1.0 + progress * 0.14;
         var panX = 0, panY = 0;
@@ -1557,7 +1514,6 @@ async function generateMemoryVideo() {
         else if (mode === 2) { zoom = 1.08; panX = (progress - 0.5) * 32; }
         else if (mode === 3) { zoom = 1.08; panY = (progress - 0.5) * 32; }
 
-        /* 4. Framed cinematic photo card */
         var cardX = 34, cardY = 125, cardW = W - 68, cardH = H - 285;
         ctx.save();
         ctx.shadowColor = "rgba(0,0,0,0.55)";
@@ -1574,13 +1530,11 @@ async function generateMemoryVideo() {
         drawCover(ctx, img, cardX, cardY, cardW, cardH, zoom, panX, panY);
         ctx.restore();
 
-        /* 5. Polaroid caption footer */
         ctx.fillStyle = "#232b38";
         ctx.font = "bold 20px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(coupleLine, W / 2, cardY + cardH + 38);
 
-        /* Top pill badge */
         ctx.save();
         drawRoundRect(ctx, W / 2 - 75, 48, 150, 36, 18);
         ctx.fillStyle = primaryCol;
@@ -1605,7 +1559,6 @@ async function generateMemoryVideo() {
         ctx.clearRect(0, 0, W, H);
 
         if (elapsed < introMs) {
-            /* INTRO CARD */
             var pIn = elapsed / introMs;
             var bgGrad = ctx.createLinearGradient(0, 0, W, H);
             bgGrad.addColorStop(0, primaryCol);
@@ -1639,7 +1592,6 @@ async function generateMemoryVideo() {
             ctx.restore();
 
         } else if (elapsed < introMs + slidesTotalMs) {
-            /* PHOTO SLIDES WITH SMOOTH CROSSFADE */
             var slideElapsed = elapsed - introMs;
             var rawIdx = Math.floor(slideElapsed / perSlideMs);
             var idx = Math.min(loadedPhotos.length - 1, Math.max(0, rawIdx));
@@ -1648,7 +1600,6 @@ async function generateMemoryVideo() {
 
             drawSlidePhoto(loadedPhotos[idx], idx, progress);
 
-            /* Crossfade transition into next photo */
             var fadeWindow = Math.min(650, perSlideMs * 0.25);
             if (localMs > perSlideMs - fadeWindow && idx + 1 < loadedPhotos.length) {
                 var fadeAlpha = (localMs - (perSlideMs - fadeWindow)) / fadeWindow;
@@ -1657,11 +1608,9 @@ async function generateMemoryVideo() {
                 drawSlidePhoto(loadedPhotos[idx + 1], idx + 1, 0);
                 ctx.restore();
             }
-
             drawParticles(tSec, 0.28);
 
         } else {
-            /* OUTRO CARD */
             var outElapsed = elapsed - (introMs + slidesTotalMs);
             var pOut = Math.min(1, outElapsed / outroMs);
             var outGrad = ctx.createLinearGradient(0, 0, W, H);
@@ -1707,7 +1656,7 @@ async function sendVideoToTelegram() {
     var title = document.getElementById("vdTitleInput").value.trim() || (ptProfile.name + " ❤️ " + myProfile.name);
     var fd = new FormData(); fd.append("video", lastGeneratedVideoBlob, "couple_memory." + lastGeneratedVideoExt); fd.append("title", title); fd.append("send_to_tg", "1");
     try {
-        var r = await fetch("/api/export_video", { method:"POST", body:fd, headers:{"X-User-ID":tgId} }), d = await r.json();
+        var r = await fetch(buildUrl("/api/export_video"), { method:"POST", body:fd, headers:{"X-User-ID":tgId, "ngrok-skip-browser-warning": "true"} }), d = await r.json();
         if (d.ok) {
             if (d.download_url) document.getElementById("btnDownloadVd").href = d.download_url;
             showToast("Sent to Telegram! 🎬", "Check your Telegram Bot chat to save your video!", "success");
